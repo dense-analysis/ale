@@ -1,0 +1,27 @@
+Before:
+  Save g:ale_javascript_oxfmt_executable
+  Save g:ale_javascript_oxfmt_options
+
+After:
+  Restore
+
+Execute(The oxfmt callback should return the correct default values):
+  AssertEqual
+  \ {
+  \   'cwd': '%s:h',
+  \   'command': ale#Escape('oxfmt')
+  \     . ' --stdin-filepath %s'
+  \ },
+  \ ale#fixers#oxfmt#Fix(bufnr(''))
+
+Execute(The oxfmt executable and options should be configurable):
+  let g:ale_javascript_oxfmt_executable = '/path/to/oxfmt'
+  let g:ale_javascript_oxfmt_options = '--write'
+
+  AssertEqual
+  \ {
+  \   'cwd': '%s:h',
+  \   'command': ale#Escape('/path/to/oxfmt')
+  \     . ' --write --stdin-filepath %s'
+  \ },
+  \ ale#fixers#oxfmt#Fix(bufnr(''))
