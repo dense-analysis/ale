@@ -55,6 +55,7 @@ class DeopleteSourceTest(unittest.TestCase):
                     "rust": r"(\.|::)\w*$",
                     "typescript": r'(\.|\'|")\w*$',
                     "cpp": r"(\.|::|->)\w*$",
+                    "php": r"(::|->)\w*$",
                     "c": r"(\.|->)\w*$",
                 },
                 "is_bytepos": True,
