@@ -17,6 +17,7 @@ function! ale#fixers#tombi_format#Fix(buffer) abort
     \   'command': ale#Escape(l:executable)
     \       . ' format'
     \       . ale#Pad(l:offline)
-    \       . ale#Pad(ale#Var(a:buffer, 'toml_tombi_format_options')),
+    \       . ale#Pad(ale#Var(a:buffer, 'toml_tombi_format_options'))
+    \       . ' -',
     \}
 endfunction
