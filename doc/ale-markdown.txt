@@ -49,10 +49,19 @@ lintlang                                                    *ale-markdown-lintla
   https://github.com/hermes-labs-ai/lintlang
 
   The `lintlang` linter checks `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and
-  `SKILL.md` buffers with the LintLang CLI. Install LintLang and make the
-  executable available in Vim or Neovim's `PATH`. ALE passes the current
-  buffer on standard input, so unsaved edits are included. Other Markdown
-  files are skipped.
+  `SKILL.md` buffers with the LintLang CLI. This integration requires LintLang
+  0.9.0 or newer for `--stdin-filename`. Install or upgrade and verify it with: >
+
+    python -m pip install --upgrade 'lintlang>=0.9.0'
+    lintlang --version
+<
+
+  Confirm the version output is 0.9.0 or newer.
+
+  Make the executable available in Vim or Neovim's `PATH`, or set
+  |g:ale_markdown_lintlang_executable|. ALE passes the current buffer on
+  standard input, so unsaved edits are included. Other Markdown files are
+  skipped.
 
                                            *g:ale_markdown_lintlang_executable*
                                            *b:ale_markdown_lintlang_executable*
