@@ -437,6 +437,7 @@ Notes:
   * dprint
   * `harper`
   * `languagetool`!!
+  * `LintLang`
   * `markdownlint-cli`!!
   * `markdownlint-cli2`!!
   * `marksman`

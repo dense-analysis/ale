@@ -44,6 +44,25 @@ g:ale_markdown_harper_config
 
 
 ===============================================================================
+lintlang                                                    *ale-markdown-lintlang*
+
+  https://github.com/hermes-labs-ai/lintlang
+
+  The `lintlang` linter checks `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and
+  `SKILL.md` buffers with the LintLang CLI. Install LintLang and make the
+  executable available in Vim or Neovim's `PATH`. ALE passes the current
+  buffer on standard input, so unsaved edits are included. Other Markdown
+  files are skipped.
+
+                                           *g:ale_markdown_lintlang_executable*
+                                           *b:ale_markdown_lintlang_executable*
+markdown_lintlang_executable
+  Type: |String|
+  Default: `'lintlang'`
+
+  Override the LintLang executable used by the linter.
+
+===============================================================================
 markdownlint-cli                                *ale-markdown-markdownlint-cli*
                                                     *ale-markdown-markdownlint*
 
