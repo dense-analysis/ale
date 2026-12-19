@@ -5,6 +5,7 @@ Before:
 
   " Use an invalid global executable, so we don't match it.
   let g:ale_toml_tombi_executable = 'xxxinvalid'
+  let g:ale_toml_tombi_online = 0
   let g:ale_toml_tombi_lint_options = ''
 
   call ale#test#SetDirectory('/testplugin/test/fixers')
