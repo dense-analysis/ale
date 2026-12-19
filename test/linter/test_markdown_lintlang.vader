@@ -1,0 +1,23 @@
+Before:
+  call ale#assert#SetUpLinterTest('markdown', 'lintlang')
+
+After:
+  call ale#assert#TearDownLinterTest()
+
+Execute(The default command should scan recognized instruction files from stdin):
+  call ale#test#SetFilename('../test-files/markdown/AGENTS.md')
+
+  AssertLinter 'lintlang',
+  \ ale#Escape('lintlang') . ' scan --format json --stdin-filename %s -'
+
+Execute(The executable should be configurable):
+  call ale#test#SetFilename('../test-files/markdown/AGENTS.md')
+  let g:ale_markdown_lintlang_executable = 'custom lintlang'
+
+  AssertLinter 'custom lintlang',
+  \ ale#Escape('custom lintlang') . ' scan --format json --stdin-filename %s -'
+
+Execute(Ordinary Markdown files should not be scanned):
+  call ale#test#SetFilename('../test-files/markdown/testfile.md')
+
+  AssertLinterNotExecuted
