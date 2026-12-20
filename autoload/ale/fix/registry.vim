@@ -67,6 +67,16 @@ let s:default_registry = {
 \       'suggested_filetypes': ['bzl'],
 \       'description': 'Format BUILD and .bzl files with buildifier.',
 \   },
+\   'bun_fmt': {
+\       'function': 'ale#fixers#bun_fmt#Fix',
+\       'suggested_filetypes': ['javascript', 'typescript', 'css', 'scss', 'less', 'html', 'vue', 'svelte', 'json', 'jsonc', 'json5', 'yaml', 'markdown', 'graphql', 'handlebars'],
+\       'description': 'Format files with bun fmt.',
+\   },
+\   'bun_lint': {
+\       'function': 'ale#fixers#bun_lint#Fix',
+\       'suggested_filetypes': ['javascript', 'typescript', 'json', 'jsonc', 'markdown'],
+\       'description': 'Fix JavaScript and TypeScript files with bun lint.',
+\   },
 \   'css-beautify': {
 \       'function': 'ale#fixers#css_beautify#Fix',
 \       'suggested_filetypes': ['css'],

@@ -3,6 +3,12 @@ ALE JSON5 Integration                                       *ale-json5-options*
 
 
 ===============================================================================
+bun_fmt                                                     *ale-json5-bun_fmt*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 eslint                                                       *ale-json5-eslint*
 
 The `eslint` linter for JSON uses the JavaScript options for `eslint`; see:

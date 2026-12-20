@@ -138,6 +138,7 @@ Notes:
   * `crystal`!!
 * CSS
   * `VSCode CSS language server`
+  * `bun_fmt`
   * `cspell`
   * `css-beautify`
   * `csslint`
@@ -262,6 +263,7 @@ Notes:
 * Go HTML Templates
   * djlint
 * GraphQL
+  * `bun_fmt`
   * dprint
   * `eslint`
   * `gqlint`
@@ -275,6 +277,7 @@ Notes:
 * Haml
   * `haml-lint`
 * Handlebars
+  * `bun_fmt`
   * djlint
   * `ember-template-lint`
 * Haskell
@@ -302,6 +305,7 @@ Notes:
   * `VSCode HTML language server`
   * `alex`
   * `angular`
+  * `bun_fmt`
   * `cspell`
   * djlint
   * dprint
@@ -345,6 +349,8 @@ Notes:
   * `uncrustify`
 * JavaScript
   * `biome`
+  * `bun_fmt`
+  * `bun_lint`
   * `clang-format`
   * `cspell`
   * `deno`
@@ -367,6 +373,8 @@ Notes:
 * JSON
   * `VSCode JSON language server`
   * `biome`
+  * `bun_fmt`
+  * `bun_lint`
   * `clang-format`
   * `cspell`
   * `dprint`
@@ -378,9 +386,12 @@ Notes:
   * `prettier`
   * `spectral`
 * JSON5
+  * `bun_fmt`
   * `eslint`
 * JSONC
   * `biome`
+  * `bun_fmt`
+  * `bun_lint`
   * `eslint`
 * Jsonnet
   * `jsonnet-lint`
@@ -408,6 +419,7 @@ Notes:
 * Lean 4
   * `lake`
 * Less
+  * `bun_fmt`
   * dprint
   * `lessc`
   * `prettier`
@@ -434,6 +446,8 @@ Notes:
   * `checkmake`
 * Markdown
   * `alex`
+  * `bun_fmt`
+  * `bun_lint`
   * `cspell`
   * dprint
   * `harper`
@@ -688,6 +702,7 @@ Notes:
   * `scalafmt`
   * `scalastyle`
 * SCSS
+  * `bun_fmt`
   * dprint
   * `prettier`
   * `sass-lint`
@@ -715,6 +730,7 @@ Notes:
 * SugarSS
   * `stylelint`
 * Svelte
+  * `bun_fmt`
   * dprint
   * `prettier`
   * `svelteserver`
@@ -761,6 +777,8 @@ Notes:
   * `dprint`
 * TypeScript
   * `biome`
+  * `bun_fmt`
+  * `bun_lint`
   * `cspell`
   * `deno`
   * `dprint`
@@ -802,6 +820,7 @@ Notes:
   * `proselint`
   * `write-good`
 * Vue
+  * `bun_fmt`
   * `cspell`
   * `dprint`
   * `prettier`
@@ -819,6 +838,7 @@ Notes:
   * `xmllint`
 * YAML
   * `actionlint`
+  * `bun_fmt`
   * `circleci`!!
   * `dprint`
   * `gitlablint`
