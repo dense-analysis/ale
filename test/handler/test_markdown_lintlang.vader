@@ -1,0 +1,42 @@
+Before:
+  runtime ale_linters/markdown/lintlang.vim
+
+After:
+  call ale#linter#Reset()
+
+Execute(LintLang findings should become line diagnostics):
+  AssertEqual
+  \ [
+  \   {
+  \     'lnum': 4,
+  \     'type': 'W',
+  \     'code': 'H1.1',
+  \     'text': 'The tool description is empty.',
+  \     'detail': 'Describe what the tool does.',
+  \   },
+  \ ],
+  \ ale_linters#markdown#lintlang#Handle(0, [
+  \ '[{"structural_findings":[{"line":4,"severity":"medium","pattern_id":"H1.1","description":"The tool description is empty.","suggestion":"Describe what the tool does."}]}]',
+  \ ])
+
+Execute(Critical and high findings should be errors):
+  AssertEqual
+  \ [
+  \   {'lnum': 2, 'type': 'E', 'code': 'H1.2', 'text': 'Critical finding.', 'detail': ''},
+  \   {'lnum': 3, 'type': 'E', 'code': 'H1.3', 'text': 'High finding.', 'detail': ''},
+  \ ],
+  \ ale_linters#markdown#lintlang#Handle(0, [
+  \ '[{"structural_findings":[{"line":2,"severity":"critical","pattern_id":"H1.2","description":"Critical finding."},{"line":3,"severity":"high","pattern_id":"H1.3","description":"High finding."}]}]',
+  \ ])
+
+Execute(Invalid JSON should report a scanner error):
+  AssertEqual
+  \ [{'lnum': 1, 'type': 'E', 'code': 'LINTLANG', 'text': 'LintLang did not return a scan report. Check :ALEInfo and the installed CLI.'}],
+  \ ale_linters#markdown#lintlang#Handle(0, ['not json'])
+
+Execute(An input error should be visible in the location list):
+  AssertEqual
+  \ [{'lnum': 1, 'type': 'E', 'code': 'LINTLANG', 'text': 'Nothing was inspected: AGENTS.md: the file is empty. A scan that read no agent-facing content is not a pass. Use --allow-uninspected if these inputs may legitimately hold none.'}],
+  \ ale_linters#markdown#lintlang#Handle(0, [
+  \ '[{"verdict":"ERROR","input_error":"Nothing was inspected: AGENTS.md: the file is empty. A scan that read no agent-facing content is not a pass. Use --allow-uninspected if these inputs may legitimately hold none.","structural_findings":[]}]',
+  \ ])
