@@ -669,7 +669,7 @@ formatting.
   * [reek](https://github.com/troessner/reek)
   * [rubocop](https://github.com/bbatsov/rubocop)
   * [ruby](https://www.ruby-lang.org)
-  * [rubyfmt](https://github.com/fables-tales/rubyfmt)
+  * [rubyfmt](https://forge.external.talenet.org/fable/rubyfmt)
   * [rufo](https://github.com/ruby-formatter/rufo)
   * [solargraph](https://solargraph.org) :speech_balloon:
   * [sorbet](https://github.com/sorbet/sorbet) :speech_balloon:
