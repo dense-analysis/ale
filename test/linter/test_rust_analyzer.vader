@@ -1,7 +1,31 @@
 Before:
   call ale#assert#SetUpLinterTest('rust', 'analyzer')
 
+  let g:rust_workspace_dir = ale#path#Simplify(tempname())
+
+  " Create a crate with the given Cargo.toml lines, and open a file in it.
+  function! OpenCrate(name, lines) abort
+    let l:dir = g:rust_workspace_dir . '/' . a:name
+
+    call mkdir(l:dir . '/src', 'p')
+    call writefile(['[package]', 'name = "crate"'] + a:lines, l:dir . '/Cargo.toml')
+    call writefile([], l:dir . '/src/lib.rs')
+    call ale#test#SetFilename(l:dir . '/src/lib.rs')
+  endfunction
+
+  function! CreateWorkspace(name, lines) abort
+    let l:dir = g:rust_workspace_dir . '/' . a:name
+
+    call mkdir(l:dir, 'p')
+    call writefile(['[workspace]'] + a:lines, l:dir . '/Cargo.toml')
+  endfunction
+
 After:
+  call delete(g:rust_workspace_dir, 'rf')
+  unlet! g:rust_workspace_dir
+  delfunction OpenCrate
+  delfunction CreateWorkspace
+
   call ale#assert#TearDownLinterTest()
 
 Execute(The default executable path should be correct):
@@ -11,6 +35,51 @@ Execute(The project root should be detected correctly in cargo projects):
   call ale#test#SetFilename('../test-files/rust/cargo/testfile.rs')
 
   AssertLSPProject ale#path#Simplify(g:dir . '/../test-files/rust/cargo')
+
+Execute(Crates in a workspace should use the root of the workspace):
+  call CreateWorkspace('', ['members = ["one", "crates/*"]'])
+
+  call OpenCrate('one', [])
+  AssertLSPProject g:rust_workspace_dir
+
+  call OpenCrate('crates/two', [])
+  AssertLSPProject g:rust_workspace_dir
+
+Execute(Crates in the workspace of another crate should use its root):
+  call OpenCrate('', ['', '[workspace]', 'members = ["one"]'])
+  AssertLSPProject g:rust_workspace_dir
+
+  call OpenCrate('one', [])
+  AssertLSPProject g:rust_workspace_dir
+
+Execute(Crates excluded from a workspace should use their own root):
+  call CreateWorkspace('', [
+  \ 'members = ["tools/lint"]',
+  \ 'exclude = [',
+  \ '  "tools", # not published',
+  \ '  "fuzz",',
+  \ ']',
+  \])
+
+  call OpenCrate('fuzz', [])
+  AssertLSPProject ale#path#Simplify(g:rust_workspace_dir . '/fuzz')
+
+  call OpenCrate('tools/bench', [])
+  AssertLSPProject ale#path#Simplify(g:rust_workspace_dir . '/tools/bench')
+
+  " Listing a crate as a member takes precedence over excluding it.
+  call OpenCrate('tools/lint', [])
+  AssertLSPProject g:rust_workspace_dir
+
+  call OpenCrate('fuzzing', [])
+  AssertLSPProject g:rust_workspace_dir
+
+Execute(Crates in a workspace nested in another one should use the inner one):
+  call CreateWorkspace('', ['members = ["one"]', 'exclude = ["inner"]'])
+  call CreateWorkspace('inner', ['members = ["two"]'])
+
+  call OpenCrate('inner/two', [])
+  AssertLSPProject ale#path#Simplify(g:rust_workspace_dir . '/inner')
 
 Execute(The project root should be detected correctly in non-cargo projects):
   call ale#test#SetFilename('../test-files/rust/rust-project/testfile.rs')
