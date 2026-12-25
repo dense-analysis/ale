@@ -46,6 +46,21 @@ Before:
     return {'fix_range': 1, 'new_lines': a:lines}
   endfunction
 
+  " Tools can change lines just outside of a range too.
+  function! RemoveLineBeforeRange(buffer, lines) abort
+    let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
+    call remove(a:lines, l:start - 2)
+
+    return {'fix_range': 1, 'new_lines': a:lines}
+  endfunction
+
+  function! RemoveLineAfterRange(buffer, lines) abort
+    let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
+    call remove(a:lines, l:end)
+
+    return {'fix_range': 1, 'new_lines': a:lines}
+  endfunction
+
   function! RangeCommand(buffer) abort
     let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
 
@@ -103,6 +118,8 @@ After:
   delfunction CapitalizeRange
   delfunction AddLineToRange
   delfunction RemoveRange
+  delfunction RemoveLineBeforeRange
+  delfunction RemoveLineAfterRange
   delfunction RangeCommand
   delfunction RangeCommandDeferred
   delfunction AddCarets
@@ -242,6 +259,28 @@ Expect(The new line and the lines in the range should be changed):
   NEW
   CDE
   d
+  e
+
+Execute(The range should move when a fixer removes a line before it):
+  let g:ale_fixers.testft = ['RemoveLineBeforeRange', 'CapitalizeRange']
+  3,4ALEFix
+  call ale#test#FlushJobs()
+
+Expect(All of the lines in the range should be changed):
+  a
+  CDE
+  D
+  e
+
+Execute(The range should be kept when a fixer removes a line after it):
+  let g:ale_fixers.testft = ['RemoveLineAfterRange', 'CapitalizeRange']
+  2,3ALEFix
+  call ale#test#FlushJobs()
+
+Expect(All of the lines in the range should be changed):
+  a
+  B
+  CDE
   e
 
 Execute(Fixing should stop when a fixer removes all lines in the range):

@@ -110,9 +110,38 @@ function! s:CallFixer(Function, buffer, input) abort
     \   : call(a:Function, [a:buffer, copy(a:input)])
 endfunction
 
+" Update the range for the lines from the previous fixer.
+"
+" Fixers can add, remove, or change lines in a range, and just outside of it.
+" The range will be extended to cover all of the lines that were changed.
+function! s:UpdateRange(range, lines) abort
+    let l:old_lines = a:range.lines
+    let l:index = 0
+
+    while l:index < a:range.start - 1
+    \&& get(a:lines, l:index, v:null) is# l:old_lines[l:index]
+        let l:index += 1
+    endwhile
+
+    let l:count = 0
+
+    while l:count < a:range.lines_after
+    \&& get(a:lines, -1 - l:count, v:null) is# l:old_lines[-1 - l:count]
+        let l:count += 1
+    endwhile
+
+    let a:range.start = l:index + 1
+    let a:range.lines_after = l:count
+    let a:range.lines = a:lines
+endfunction
+
 function! s:CallFixerForRange(Function, buffer, input) abort
     let l:range = g:ale_fix_buffer_data[a:buffer].range
-    " Count from the end, as previous fixers can add or remove lines.
+
+    if l:range.lines isnot a:input
+        call s:UpdateRange(l:range, a:input)
+    endif
+
     let l:end = len(a:input) - l:range.lines_after
 
     " Stop if a previous fixer removed all of the lines.
@@ -463,10 +492,11 @@ function! ale#fix#FixRange(buffer, fixing_flag, range, ...) abort
     call ale#fix#InitBufferData(a:buffer, a:fixing_flag)
 
     if !empty(a:range)
-        let l:line_count = len(g:ale_fix_buffer_data[a:buffer].lines_before)
+        let l:lines = g:ale_fix_buffer_data[a:buffer].lines_before
         let g:ale_fix_buffer_data[a:buffer].range = {
         \   'start': a:range[0],
-        \   'lines_after': l:line_count - a:range[1],
+        \   'lines': l:lines,
+        \   'lines_after': len(l:lines) - a:range[1],
         \   'supported': 0,
         \}
     endif
