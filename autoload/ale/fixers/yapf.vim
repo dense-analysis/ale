@@ -27,18 +27,26 @@ function! ale#fixers#yapf#GetExecutable(buffer) abort
 endfunction
 
 function! ale#fixers#yapf#Fix(buffer) abort
-    let l:executable = ale#fixers#yapf#GetExecutable(a:buffer)
+    let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
+    let l:executable = ale#fixers#yapf#GetExecutable(l:buffer)
 
     let l:exec_args = l:executable =~? '\(pipenv\|poetry\|uv\)$'
     \   ? ' run yapf'
     \   : ''
 
-    let l:config = ale#path#FindNearestFile(a:buffer, '.style.yapf')
+    let l:config = ale#path#FindNearestFile(l:buffer, '.style.yapf')
     let l:config_options = !empty(l:config)
     \   ? ' --no-local-style --style ' . ale#Escape(l:config)
     \   : ''
 
-    return {
-    \   'command': ale#Escape(l:executable) . l:exec_args . l:config_options,
-    \}
+    let l:command = ale#Escape(l:executable) . l:exec_args . l:config_options
+
+    if l:start
+        return {
+        \   'command': l:command . ' --lines ' . l:start . '-' . l:end,
+        \   'fix_range': 1,
+        \}
+    endif
+
+    return {'command': l:command}
 endfunction

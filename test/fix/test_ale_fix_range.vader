@@ -1,0 +1,298 @@
+Before:
+  Save g:ale_fixers
+  Save &shell
+  Save g:ale_enabled
+  Save g:ale_echo_cursor
+  Save g:ale_command_wrapper
+
+  let g:ale_enabled = 0
+  let g:ale_echo_cursor = 0
+  let g:ale_command_wrapper = ''
+  let g:ale_run_synchronously = 1
+  let g:ale_fix_buffer_data = {}
+  let g:ale_fixers = {'testft': []}
+  let g:fixer_args = []
+
+  if !has('win32')
+    let &shell = '/bin/bash'
+  endif
+
+  function! RecordArgs(buffer) abort
+    call add(g:fixer_args, a:buffer)
+
+    return {'fix_range': 1, 'new_lines': getbufline(bufnr(''), 1, '$')}
+  endfunction
+
+  function! CapitalizeRange(buffer, lines) abort
+    let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
+    let l:Convert = {index, line ->
+    \ index + 1 >= l:start && index + 1 <= l:end ? toupper(line) : line
+    \}
+
+    return {'fix_range': 1, 'new_lines': map(a:lines, l:Convert)}
+  endfunction
+
+  function! AddLineToRange(buffer, lines) abort
+    let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
+
+    return {'fix_range': 1, 'new_lines': insert(a:lines, 'new', l:start)}
+  endfunction
+
+  function! RemoveRange(buffer, lines) abort
+    let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
+
+    call remove(a:lines, l:start - 1, l:end - 1)
+
+    return {'fix_range': 1, 'new_lines': a:lines}
+  endfunction
+
+  function! RangeCommand(buffer) abort
+    let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
+
+    return {
+    \ 'fix_range': 1,
+    \ 'command': 'sed ' . ale#Escape(l:start . ',' . l:end . 's/$/!/'),
+    \}
+  endfunction
+
+  function! RangeCommandDeferred(buffer) abort
+    let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
+
+    return ale#command#Run(l:buffer, 'echo', {-> RangeCommand(a:buffer)})
+  endfunction
+
+  " These functions do not support fixing ranges.
+  function! AddCarets(buffer, lines) abort
+    return map(a:lines, '''^'' . v:val')
+  endfunction
+
+  function! WholeFileCommand(buffer) abort
+    return {'command': 'sed ' . ale#Escape('s/^/x/')}
+  endfunction
+
+  function! UseBufferAsString(buffer) abort
+    return {'command': 'sed ' . ale#Escape('s/^/' . a:buffer . '/')}
+  endfunction
+
+  function! UseBufferAsNumber(buffer) abort
+    return {'command': 'sed ' . ale#Escape('s/^/x/'), 'read_buffer': a:buffer + 1}
+  endfunction
+
+  function! BrokenFixer(buffer) abort
+    return l:missing_variable
+  endfunction
+
+  function! GetLastMessage() abort
+    redir => l:output
+      silent mess
+    redir END
+
+    let l:lines = split(l:output, "\n")
+
+    return empty(l:lines) ? '' : l:lines[-1]
+  endfunction
+
+After:
+  Restore
+
+  unlet! g:ale_run_synchronously
+  unlet! g:ale_run_synchronously_callbacks
+  unlet! g:fixer_args
+
+  delfunction RecordArgs
+  delfunction CapitalizeRange
+  delfunction AddLineToRange
+  delfunction RemoveRange
+  delfunction RangeCommand
+  delfunction RangeCommandDeferred
+  delfunction AddCarets
+  delfunction WholeFileCommand
+  delfunction UseBufferAsString
+  delfunction UseBufferAsNumber
+  delfunction BrokenFixer
+  delfunction GetLastMessage
+
+  let g:ale_fix_buffer_data = {}
+
+Given testft (A file with five lines):
+  a
+  b
+  cde
+  d
+  e
+
+Execute(Fixers should be called with the buffer number without a range):
+  let g:ale_fixers.testft = ['RecordArgs']
+  ALEFix
+  call ale#test#FlushJobs()
+
+  AssertEqual [bufnr('')], g:fixer_args
+
+Execute(Fixers should be called with the start and end positions of a range):
+  let g:ale_fixers.testft = ['RecordArgs']
+  2,3ALEFix
+  call ale#test#FlushJobs()
+
+  AssertEqual [[bufnr(''), [2, 1], [3, 3]]], g:fixer_args
+
+Execute(ale#fix#GetRange() should split the first argument for fixers):
+  AssertEqual [3, 0, 0], ale#fix#GetRange(3)
+  AssertEqual [3, 2, 5], ale#fix#GetRange([3, [2, 1], [5, 4]])
+
+Execute(new_lines should be applied when fixing a range):
+  let g:ale_fixers.testft = ['CapitalizeRange']
+  2,3ALEFix
+  call ale#test#FlushJobs()
+
+Expect(Only the lines in the range should be changed):
+  a
+  B
+  CDE
+  d
+  e
+
+Execute(Fixer names should be accepted with a range):
+  5ALEFix CapitalizeRange
+  call ale#test#FlushJobs()
+
+Expect(Only the last line should be changed):
+  a
+  b
+  cde
+  d
+  E
+
+Execute(The plug mapping should fix the lines selected in visual mode):
+  let g:ale_fixers.testft = ['CapitalizeRange']
+  execute "normal 2GVj\<Plug>(ale_fix)"
+  call ale#test#FlushJobs()
+
+Expect(Only the selected lines should be changed):
+  a
+  B
+  CDE
+  d
+  e
+
+Execute(Commands should be run when fixing a range):
+  if has('win32')
+    " Just skip this test on Windows, we can't run it.
+    call setline(1, ['a', 'b!', 'cde!', 'd', 'e'])
+  else
+    let g:ale_fixers.testft = ['RangeCommand']
+    2,3ALEFix
+    call ale#test#FlushJobs()
+  endif
+
+Expect(Only the lines in the range should be changed):
+  a
+  b!
+  cde!
+  d
+  e
+
+Execute(Deferred commands should be run when fixing a range):
+  if has('win32')
+    " Just skip this test on Windows, we can't run it.
+    call setline(1, ['a', 'b!', 'cde!', 'd', 'e'])
+  else
+    let g:ale_fixers.testft = ['RangeCommandDeferred']
+    2,3ALEFix
+    call ale#test#FlushJobs()
+  endif
+
+Expect(Only the lines in the range should be changed):
+  a
+  b!
+  cde!
+  d
+  e
+
+Execute(Fixers which do not support ranges should be skipped):
+  echom 'none'
+
+  let g:ale_fixers.testft = [
+  \ 'AddCarets',
+  \ 'WholeFileCommand',
+  \ 'UseBufferAsString',
+  \ 'CapitalizeRange',
+  \ 'UseBufferAsNumber',
+  \ 'AddCarets',
+  \]
+  2,3ALEFix
+  call ale#test#FlushJobs()
+
+  AssertEqual 'none', GetLastMessage()
+
+Expect(Only the lines in the range should be changed):
+  a
+  B
+  CDE
+  d
+  e
+
+Execute(The range should grow when a fixer adds lines):
+  let g:ale_fixers.testft = ['AddLineToRange', 'CapitalizeRange']
+  2,3ALEFix
+  call ale#test#FlushJobs()
+
+Expect(The new line and the lines in the range should be changed):
+  a
+  B
+  NEW
+  CDE
+  d
+  e
+
+Execute(Fixing should stop when a fixer removes all lines in the range):
+  let g:ale_fixers.testft = ['RemoveRange', 'CapitalizeRange']
+  2,3ALEFix
+  call ale#test#FlushJobs()
+
+Expect(The other lines should not be changed):
+  a
+  d
+  e
+
+Execute(ALEFix should complain when no fixers support ranges):
+  let g:ale_fixers.testft = ['AddCarets', 'UseBufferAsString']
+  2,3ALEFix
+  call ale#test#FlushJobs()
+
+  AssertEqual 'None of the fixers support fixing a range of lines', GetLastMessage()
+
+Expect(The file should be the same):
+  a
+  b
+  cde
+  d
+  e
+
+Execute(ALEFix should not complain about ranges when run with a bang):
+  echom 'none'
+
+  let g:ale_fixers.testft = ['AddCarets', 'UseBufferAsString']
+  2,3ALEFix!
+  call ale#test#FlushJobs()
+
+  AssertEqual 'none', GetLastMessage()
+
+Execute(Other errors from fixers should not be hidden):
+  let g:ale_fixers.testft = ['BrokenFixer']
+
+  AssertThrows call ale#fix#FixRange(bufnr(''), '', [2, 3])
+  Assert g:vader_exception =~# 'E121', g:vader_exception
+
+Execute(The whole file should be fixed after fixing a range):
+  let g:ale_fixers.testft = ['AddCarets']
+  2,3ALEFix
+  call ale#test#FlushJobs()
+  ALEFix
+  call ale#test#FlushJobs()
+
+Expect(All of the lines should be changed):
+  ^a
+  ^b
+  ^cde
+  ^d
+  ^e

@@ -49,18 +49,19 @@ function! ale#fixers#ruff_format#GetCommand(buffer) abort
 endfunction
 
 function! ale#fixers#ruff_format#Fix(buffer) abort
-    let l:executable = ale#fixers#ruff_format#GetExecutable(a:buffer)
+    let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
+    let l:executable = ale#fixers#ruff_format#GetExecutable(l:buffer)
     let l:cmd = [ale#Escape(l:executable)]
 
     if l:executable =~? '\(pipenv\|poetry\|uv\)$'
         call extend(l:cmd, ['run', 'ruff'])
     endif
 
-    let l:options = ale#Var(a:buffer, 'python_ruff_format_options')
+    let l:options = ale#Var(l:buffer, 'python_ruff_format_options')
 
     " when --stdin-filename present, ruff will use it for proj root resolution
     " https://github.com/charliermarsh/ruff/pull/1281
-    let l:fname = expand('#' . a:buffer . '...')
+    let l:fname = expand('#' . l:buffer . '...')
     call add(l:cmd, 'format')
 
     if !empty(l:options)
@@ -69,10 +70,21 @@ function! ale#fixers#ruff_format#Fix(buffer) abort
 
     call add(l:cmd, '--stdin-filename '.ale#Escape(ale#path#Simplify(l:fname)))
 
+    if l:start
+        " The end of the range is exclusive.
+        call add(l:cmd, '--range=' . l:start . '-' . (l:end + 1))
+    endif
+
     call add(l:cmd, '-')
 
-    return {
-    \   'cwd': ale#fixers#ruff_format#GetCwd(a:buffer),
+    let l:result = {
+    \   'cwd': ale#fixers#ruff_format#GetCwd(l:buffer),
     \   'command': join(l:cmd, ' '),
     \}
+
+    if l:start
+        let l:result.fix_range = 1
+    endif
+
+    return l:result
 endfunction

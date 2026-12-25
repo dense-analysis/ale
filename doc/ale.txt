@@ -467,6 +467,57 @@ Fixers can be run on another machines, just like linters, such as fixers run
 from a Docker container, running in a virtual machine, running a remote
 server, etc. See |ale-lint-other-machines|.
 
+                                                                *ale-fix-range*
+
+`:ALEFix` accepts a range for fixing only some lines of a file, such as
+`:10,20ALEFix`, or `:'<,'>ALEFix` for the lines selected in visual mode. The
+plug mapping works in visual mode too. >
+
+  " Fix the selected lines with F8
+  xmap <F8> <Plug>(ale_fix)
+<
+Not every tool can fix a range of lines. Fixers which don't support ranges
+will be skipped. The following fixers support ranges.
+
+  `autopep8`
+  `black`
+  `clang-format`
+  `ruff_format`
+  `yapf`
+
+Tools can change lines just outside of a range, to fix whole statements.
+
+When a range is given, the first argument for functions for fixing errors will
+be a |List| `[buffer, [lnum, col], [end_lnum, end_col]]` instead of the buffer
+number. Functions must return a |Dictionary| with the following keys to
+support fixing ranges. Any other results will be ignored.
+
+  `fix_range`           This key must be set to `1`.
+
+  `new_lines`           A |List| of new lines to set immediately, for the whole
+                      buffer. When this key is set, no command will be run.
+
+                      This key is ignored when a range is not given. Return
+                      the |List| itself for fixing whole files.
+
+All of the keys for running commands above can be used instead of `new_lines`.
+The |ale#fix#GetRange()| function can be used for supporting both types of
+arguments. For example: >
+
+  function! FixWithSomeTool(buffer) abort
+      let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
+
+      if l:start
+          return {
+          \   'command': 'some-tool --lines ' . l:start . '-' . l:end,
+          \   'fix_range': 1,
+          \}
+      endif
+
+      return {'command': 'some-tool'}
+  endfunction
+<
+
 
 ===============================================================================
 5. Language Server Protocol Support                                   *ale-lsp*
@@ -4247,15 +4298,19 @@ documented in additional help files.
   nnoremap <silent> <Plug>(my_mapping) :ALEFindReferences -relative<Return>
 <
 
-:ALEFix [linter]                                                      *:ALEFix*
+:[range]ALEFix [linter]                                               *:ALEFix*
 
   Fix problems with the current buffer. See |ale-fix| for more information.
+
+  If a range is given, only the lines in the range will be fixed, by the fixers
+  which support it. See |ale-fix-range|.
 
   If the command is run with a bang (`:ALEFix!`), all warnings will be
   suppressed, including warnings about no fixers being defined, and warnings
   about not being able to apply fixes to a file because it has been changed.
 
-  A plug mapping `<Plug>(ale_fix)` is defined for this command.
+  A plug mapping `<Plug>(ale_fix)` is defined for this command, for normal and
+  visual mode.
 
 
 :ALEFixSuggest                                                 *:ALEFixSuggest*
@@ -4936,6 +4991,14 @@ ale#engine#IsCheckingBuffer(buffer)             *ale#engine#IsCheckingBuffer()*
   Given a buffer number, returns `1` when ALE is busy checking that buffer.
 
   This function can be used for status lines, tab names, etc.
+
+
+ale#fix#GetRange(buffer)                                   *ale#fix#GetRange()*
+
+  Given the first argument for a function for fixing errors, return a |List|
+  `[buffer, start_line, end_line]`. The line numbers will be `0` when the whole
+  file is being fixed. See |ale-fix-range|.
+
 
                                                        *ale#fix#registry#Add()*
 ale#fix#registry#Add(name, func, filetypes, desc, [aliases])

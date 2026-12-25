@@ -15,18 +15,19 @@ function! ale#fixers#clangformat#GetExecutable(buffer) abort
 endfunction
 
 function! ale#fixers#clangformat#Fix(buffer) abort
-    let l:executable = ale#Escape(ale#fixers#clangformat#GetExecutable(a:buffer))
-    let l:filename = ale#Escape(bufname(a:buffer))
-    let l:options = ale#Var(a:buffer, 'c_clangformat_options')
-    let l:style_option = ale#Var(a:buffer, 'c_clangformat_style_option')
-    let l:use_local_file = ale#Var(a:buffer, 'c_clangformat_use_local_file')
+    let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
+    let l:executable = ale#Escape(ale#fixers#clangformat#GetExecutable(l:buffer))
+    let l:filename = ale#Escape(bufname(l:buffer))
+    let l:options = ale#Var(l:buffer, 'c_clangformat_options')
+    let l:style_option = ale#Var(l:buffer, 'c_clangformat_style_option')
+    let l:use_local_file = ale#Var(l:buffer, 'c_clangformat_use_local_file')
 
     if l:style_option isnot# ''
         let l:style_option = '-style=' . ale#Escape(l:style_option)
     endif
 
     if l:use_local_file
-        let l:config = ale#path#FindNearestFile(a:buffer, '.clang-format')
+        let l:config = ale#path#FindNearestFile(l:buffer, '.clang-format')
 
         if !empty(l:config)
             let l:style_option = '-style=file'
@@ -41,6 +42,13 @@ function! ale#fixers#clangformat#Fix(buffer) abort
 
     if l:options isnot# ''
         let l:command .= ' ' . l:options
+    endif
+
+    if l:start
+        return {
+        \   'command': l:command . ' --lines=' . l:start . ':' . l:end,
+        \   'fix_range': 1,
+        \}
     endif
 
     return {'command': l:command}
