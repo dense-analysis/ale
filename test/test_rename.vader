@@ -492,3 +492,42 @@ Execute(LSP rename requests should be sent):
 
   AssertEqual {'42': {'old_name': 'foo', 'new_name': 'a-new-name'}},
   \ ale#rename#GetMap()
+
+Execute(ALERename should not prompt when a new name is given):
+  function! ale#util#Input(message, value) abort
+    throw 'There should be no prompt'
+  endfunction
+
+  call ale#rename#SetMap({})
+  runtime ale_linters/python/pylsp.vim
+  let b:ale_linters = ['pylsp']
+  call setpos('.', [bufnr(''), 1, 5, 0])
+
+  ALERename new_name
+
+  call g:InitCallback()
+
+  AssertEqual
+  \ [0, 'textDocument/rename', {
+  \   'textDocument': {'uri': ale#path#ToFileURI(expand('%:p'))},
+  \   'position': {'line': 0, 'character': 2},
+  \   'newName': 'new_name',
+  \ }],
+  \ g:message_list[-1]
+
+  AssertEqual {'42': {'old_name': 'foo', 'new_name': 'new_name'}},
+  \ ale#rename#GetMap()
+
+Execute(ALERename should accept new names with special characters):
+  call ale#rename#SetMap({})
+  runtime ale_linters/python/pylsp.vim
+  let b:ale_linters = ['pylsp']
+  call setpos('.', [bufnr(''), 1, 5, 0])
+
+  ALERename --it's a \"new\" \| $name
+
+  call g:InitCallback()
+
+  AssertEqual
+  \ {'42': {'old_name': 'foo', 'new_name': '--it''s a "new" | $name'}},
+  \ ale#rename#GetMap()
