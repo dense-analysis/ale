@@ -53,6 +53,12 @@ g:ale_yaml_actionlint_options
 
 
 ===============================================================================
+bun_fmt                                                      *ale-yaml-bun_fmt*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 circleci                                                    *ale-yaml-circleci*
 
 Website: https://circleci.com/docs/2.0/local-cli

@@ -9,6 +9,18 @@ Check the docs over at |ale-typescript-biome|.
 
 
 ===============================================================================
+bun_fmt                                                     *ale-jsonc-bun_fmt*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
+bun_lint                                                   *ale-jsonc-bun_lint*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 eslint                                                       *ale-jsonc-eslint*
 
 The `eslint` linter for JSON uses the JavaScript options for `eslint`; see:

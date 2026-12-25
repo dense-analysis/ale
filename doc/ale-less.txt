@@ -3,6 +3,12 @@ ALE Less Integration                                         *ale-less-options*
 
 
 ===============================================================================
+bun_fmt                                                      *ale-less-bun_fmt*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 dprint                                                        *ale-less-dprint*
 
 See |ale-dprint-options| and https://dprint.dev/plugins/malva/.

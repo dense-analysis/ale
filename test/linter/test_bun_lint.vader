@@ -1,0 +1,39 @@
+Before:
+  Save g:ale_bun_executable
+  Save g:ale_bun_lint_options
+
+  unlet! g:ale_bun_executable
+  unlet! g:ale_bun_lint_options
+
+  let g:ale_bun_executable = 'bun'
+  let g:ale_bun_lint_options = ''
+
+  call ale#assert#SetUpLinterTest('javascript', 'bun_lint')
+  call ale#test#SetFilename('test.js')
+
+After:
+  call ale#assert#TearDownLinterTest()
+
+Execute(The bun lint linter should return the correct default values):
+  AssertLinterCwd '%s:h'
+  AssertLinter 'bun',
+  \ ale#Escape('bun')
+  \   . ' lint --no-script --no-warn-ignored --format json'
+  \   . ' --stdin --stdin-filename %s'
+
+Execute(The bun lint linter should use a configured executable):
+  let g:ale_bun_executable = '/path/with spaces/bun'
+
+  AssertLinter '/path/with spaces/bun',
+  \ ale#Escape('/path/with spaces/bun')
+  \   . ' lint --no-script --no-warn-ignored --format json'
+  \   . ' --stdin --stdin-filename %s'
+
+Execute(The bun lint linter should include custom options):
+  let g:ale_bun_lint_options = '--config /path/to/eslint.mjs'
+
+  AssertLinter 'bun',
+  \ ale#Escape('bun')
+  \   . ' lint --config /path/to/eslint.mjs'
+  \   . ' --no-script --no-warn-ignored --format json'
+  \   . ' --stdin --stdin-filename %s'

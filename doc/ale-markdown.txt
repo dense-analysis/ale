@@ -3,6 +3,18 @@ ALE Markdown Integration                                 *ale-markdown-options*
 
 
 ===============================================================================
+bun_fmt                                                  *ale-markdown-bun_fmt*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
+bun_lint                                                *ale-markdown-bun_lint*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 cspell                                                    *ale-markdown-cspell*
 
 See |ale-cspell-options|

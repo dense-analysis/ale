@@ -1,0 +1,58 @@
+Before:
+  Save g:ale_bun_executable
+  Save g:ale_bun_lint_options
+  Save g:ale_bun_fmt_options
+
+  unlet! g:ale_bun_executable
+  unlet! g:ale_bun_lint_options
+  unlet! g:ale_bun_fmt_options
+
+  let g:ale_bun_executable = 'bun'
+  let g:ale_bun_lint_options = ''
+  let g:ale_bun_fmt_options = ''
+
+  call ale#assert#SetUpFixerTest('javascript', 'bun_fmt')
+
+After:
+  call ale#assert#TearDownFixerTest()
+
+Execute(The bun fmt fixer should return the correct default values):
+  AssertFixer
+  \ {
+  \   'cwd': '%s:h',
+  \   'command': ale#Escape('bun')
+  \     . ' fmt --no-script --stdin-filepath %s',
+  \ }
+
+Execute(The bun fmt fixer should use a configured executable):
+  let g:ale_bun_executable = '/path/with spaces/bun'
+
+  AssertFixer
+  \ {
+  \   'cwd': '%s:h',
+  \   'command': ale#Escape('/path/with spaces/bun')
+  \     . ' fmt --no-script --stdin-filepath %s',
+  \ }
+
+Execute(The bun fmt fixer should include custom options):
+  let g:ale_bun_fmt_options = '--config /path/to/prettier.mjs'
+
+  AssertFixer
+  \ {
+  \   'cwd': '%s:h',
+  \   'command': ale#Escape('bun')
+  \     . ' fmt --config /path/to/prettier.mjs'
+  \     . ' --no-script --stdin-filepath %s',
+  \ }
+
+Execute(The bun fmt fixer should pass --svelte for Svelte files):
+  setlocal filetype=svelte
+
+  AssertFixer
+  \ {
+  \   'cwd': '%s:h',
+  \   'command': ale#Escape('bun')
+  \     . ' fmt --svelte --no-script --stdin-filepath %s',
+  \ }
+
+  setlocal filetype=

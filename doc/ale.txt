@@ -28,12 +28,13 @@ CONTENTS                                                         *ale-contents*
   7. Linter/Fixer Options.................|ale-integration-options|
     7.1 Options for alex..................|ale-alex-options|
     7.2 Options for cspell................|ale-cspell-options|
-    7.3 Options for dprint................|ale-dprint-options|
-    7.4 Options for languagetool..........|ale-languagetool-options|
-    7.5 Options for write-good............|ale-write-good-options|
-    7.6 Options for redpen................|ale-redpen-options|
-    7.7 Options for vale..................|ale-vale-options|
-    7.8 Other Linter/Fixer Options........|ale-other-integration-options|
+    7.3 Options for bun...................|ale-bun-options|
+    7.4 Options for dprint................|ale-dprint-options|
+    7.5 Options for languagetool..........|ale-languagetool-options|
+    7.6 Options for write-good............|ale-write-good-options|
+    7.7 Options for redpen................|ale-redpen-options|
+    7.8 Options for vale..................|ale-vale-options|
+    7.9 Other Linter/Fixer Options........|ale-other-integration-options|
   8. Commands/Keybinds....................|ale-commands|
   9. API..................................|ale-api|
   10. Special Thanks......................|ale-special-thanks|
@@ -3270,7 +3271,47 @@ g:ale_cspell_use_global
 
 
 -------------------------------------------------------------------------------
-7.3. Options for dprint                                    *ale-dprint-options*
+7.3. Options for bun                                          *ale-bun-options*
+
+The options for `bun` are shared between all filetypes, so options can be
+configured once. ALE integrates `bun lint` as a linter and fixer and
+`bun fmt` as a fixer.
+
+                                                   *ale-options.bun_executable*
+                                                         *g:ale_bun_executable*
+                                                         *b:ale_bun_executable*
+bun_executable
+g:ale_bun_executable
+  Type: |String|
+  Default: `'bun'`
+
+  See |ale-integrations-local-executables|
+
+                                                 *ale-options.bun_lint_options*
+                                                       *g:ale_bun_lint_options*
+                                                       *b:ale_bun_lint_options*
+bun_lint_options
+g:ale_bun_lint_options
+  Type: |String|
+  Default: `''`
+
+  This variable can be set to pass additional options to `bun lint`, such as
+  `--config <file>`.
+
+                                                  *ale-options.bun_fmt_options*
+                                                        *g:ale_bun_fmt_options*
+                                                        *b:ale_bun_fmt_options*
+bun_fmt_options
+g:ale_bun_fmt_options
+  Type: |String|
+  Default: `''`
+
+  This variable can be set to pass additional options to `bun fmt`, such as
+  `--config <file>`.
+
+
+-------------------------------------------------------------------------------
+7.4. Options for dprint                                    *ale-dprint-options*
 
 `dprint` is a fixer for many file types, including: (java|type)script,
 json(c?), markdown, and more. See https://dprint.dev/plugins for an up-to-date
@@ -3322,7 +3363,7 @@ g:ale_dprint_use_global
 
 
 -------------------------------------------------------------------------------
-7.4. Options for languagetool                        *ale-languagetool-options*
+7.5. Options for languagetool                        *ale-languagetool-options*
 
                                           *ale-options.languagetool_executable*
                                                 *g:ale_languagetool_executable*
@@ -3346,7 +3387,7 @@ g:ale_languagetool_options
 
 
 -------------------------------------------------------------------------------
-7.5. Options for write-good                            *ale-write-good-options*
+7.6. Options for write-good                            *ale-write-good-options*
 
 The options for `write-good` are shared between all filetypes, so options can
 be configured once.
@@ -3383,7 +3424,7 @@ g:ale_writegood_use_global
 
 
 -------------------------------------------------------------------------------
-7.6. Options for redpen                                    *ale-redpen-options*
+7.7. Options for redpen                                    *ale-redpen-options*
 
 The options for `redpen` are shared between all filetypes, so options can
 be configured once.
@@ -3400,7 +3441,7 @@ g:ale_redpen_options
 
 
 -------------------------------------------------------------------------------
-7.7. Options for vale                                        *ale-vale-options*
+7.8. Options for vale                                        *ale-vale-options*
 
   The following options can be used to configure the `vale` linter for text
   files.
@@ -3424,7 +3465,7 @@ g:ale_text_vale_options                               *g:ale_text_vale_options*
 
 
 -------------------------------------------------------------------------------
-7.8. Other Linter/Fixer Options                 *ale-other-integration-options*
+7.9. Other Linter/Fixer Options                 *ale-other-integration-options*
 
 ALE supports a very wide variety of tools. Other linter or fixer options are
 documented in additional help files.
@@ -3529,6 +3570,7 @@ documented in additional help files.
     mcsc..................................|ale-cs-mcsc|
     uncrustify............................|ale-cs-uncrustify|
   css.....................................|ale-css-options|
+    bun_fmt...............................|ale-css-bun_fmt|
     cspell................................|ale-css-cspell|
     css-beautify..........................|ale-css-css-beautify|
     dprint................................|ale-css-dprint|
@@ -3637,6 +3679,7 @@ documented in additional help files.
   go html template........................|ale-gohtmltmpl-options|
     djlint................................|ale-gohtmltmpl-djlint|
   graphql.................................|ale-graphql-options|
+    bun_fmt...............................|ale-graphql-bun_fmt|
     dprint................................|ale-graphql-dprint|
     eslint................................|ale-graphql-eslint|
     gqlint................................|ale-graphql-gqlint|
@@ -3648,6 +3691,7 @@ documented in additional help files.
     hackfmt...............................|ale-hack-hackfmt|
     hhast.................................|ale-hack-hhast|
   handlebars..............................|ale-handlebars-options|
+    bun_fmt...............................|ale-handlebars-bun_fmt|
     djlint................................|ale-handlebars-djlint|
     prettier..............................|ale-handlebars-prettier|
     ember-template-lint...................|ale-handlebars-embertemplatelint|
@@ -3676,6 +3720,7 @@ documented in additional help files.
     cspell................................|ale-help-cspell|
   html....................................|ale-html-options|
     angular...............................|ale-html-angular|
+    bun_fmt...............................|ale-html-bun_fmt|
     cspell................................|ale-html-cspell|
     djlint................................|ale-html-djlint|
     dprint................................|ale-html-dprint|
@@ -3719,6 +3764,8 @@ documented in additional help files.
     uncrustify............................|ale-java-uncrustify|
   javascript..............................|ale-javascript-options|
     biome.................................|ale-javascript-biome|
+    bun_fmt...............................|ale-javascript-bun_fmt|
+    bun_lint..............................|ale-javascript-bun_lint|
     clang-format..........................|ale-javascript-clangformat|
     cspell................................|ale-javascript-cspell|
     deno..................................|ale-javascript-deno|
@@ -3740,6 +3787,8 @@ documented in additional help files.
     j2lint................................|ale-jinja-j2lint|
   json....................................|ale-json-options|
     biome.................................|ale-json-biome|
+    bun_fmt...............................|ale-json-bun_fmt|
+    bun_lint..............................|ale-json-bun_lint|
     clang-format..........................|ale-json-clangformat|
     cspell................................|ale-json-cspell|
     dprint................................|ale-json-dprint|
@@ -3752,9 +3801,12 @@ documented in additional help files.
     spectral..............................|ale-json-spectral|
     vscodejson............................|ale-json-vscode|
   json5...................................|ale-json5-options|
+    bun_fmt...............................|ale-json5-bun_fmt|
     eslint................................|ale-json5-eslint|
   jsonc...................................|ale-jsonc-options|
     biome.................................|ale-jsonc-biome|
+    bun_fmt...............................|ale-jsonc-bun_fmt|
+    bun_lint..............................|ale-jsonc-bun_lint|
     eslint................................|ale-jsonc-eslint|
   jsonnet.................................|ale-jsonnet-options|
     jsonnetfmt............................|ale-jsonnet-jsonnetfmt|
@@ -3774,6 +3826,7 @@ documented in additional help files.
   lean....................................|ale-lean-options|
     lake..................................|ale-lean-lake|
   less....................................|ale-less-options|
+    bun_fmt...............................|ale-less-bun_fmt|
     dprint................................|ale-less-dprint|
     lessc.................................|ale-less-lessc|
     prettier..............................|ale-less-prettier|
@@ -3794,6 +3847,8 @@ documented in additional help files.
   make....................................|ale-make-options|
     checkmake.............................|ale-make-checkmake|
   markdown................................|ale-markdown-options|
+    bun_fmt...............................|ale-markdown-bun_fmt|
+    bun_lint..............................|ale-markdown-bun_lint|
     cspell................................|ale-markdown-cspell|
     dprint................................|ale-markdown-dprint|
     harper................................|ale-markdown-harper|
@@ -4022,6 +4077,7 @@ documented in additional help files.
     scalafmt..............................|ale-scala-scalafmt|
     scalastyle............................|ale-scala-scalastyle|
   scss....................................|ale-scss-options|
+    bun_fmt...............................|ale-scss-bun_fmt|
     dprint................................|ale-scss-dprint|
     prettier..............................|ale-scss-prettier|
     sasslint..............................|ale-scss-sasslint|
@@ -4053,6 +4109,7 @@ documented in additional help files.
   sugarss.................................|ale-sugarss-options|
     stylelint.............................|ale-sugarss-stylelint|
   svelte..................................|ale-svelte-options|
+    bun_fmt...............................|ale-svelte-bun_fmt|
     dprint................................|ale-svelte-dprint|
     prettier..............................|ale-svelte-prettier|
     svelteserver..........................|ale-svelte-svelteserver|
@@ -4099,6 +4156,8 @@ documented in additional help files.
     dprint................................|ale-twig-dprint|
   typescript..............................|ale-typescript-options|
     biome.................................|ale-typescript-biome|
+    bun_fmt...............................|ale-typescript-bun_fmt|
+    bun_lint..............................|ale-typescript-bun_lint|
     cspell................................|ale-typescript-cspell|
     deno..................................|ale-typescript-deno|
     dprint................................|ale-typescript-dprint|
@@ -4138,6 +4197,7 @@ documented in additional help files.
   vim help................................|ale-vim-help-options|
     write-good............................|ale-vim-help-write-good|
   vue.....................................|ale-vue-options|
+    bun_fmt...............................|ale-vue-bun_fmt|
     cspell................................|ale-vue-cspell|
     dprint................................|ale-vue-dprint|
     prettier..............................|ale-vue-prettier|
@@ -4153,6 +4213,7 @@ documented in additional help files.
     xmllint...............................|ale-xml-xmllint|
   yaml....................................|ale-yaml-options|
     actionlint............................|ale-yaml-actionlint|
+    bun_fmt...............................|ale-yaml-bun_fmt|
     circleci..............................|ale-yaml-circleci|
     dprint................................|ale-yaml-dprint|
     prettier..............................|ale-yaml-prettier|

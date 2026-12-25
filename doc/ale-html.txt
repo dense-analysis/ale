@@ -33,6 +33,12 @@ g:ale_html_angular_use_global
 
 
 ===============================================================================
+bun_fmt                                                      *ale-html-bun_fmt*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 cspell                                                        *ale-html-cspell*
 
 See |ale-cspell-options|
