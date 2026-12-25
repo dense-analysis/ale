@@ -4386,12 +4386,13 @@ documented in additional help files.
   Organize imports using tsserver. Currently not implemented for LSPs.
 
 
-:ALERename                                                         *:ALERename*
+:ALERename [new name]                                              *:ALERename*
 
   Rename a symbol using `tsserver` or a Language Server.
 
-  The symbol where the cursor is resting will be the symbol renamed, and a
-  prompt will open to request a new name.
+  The symbol where the cursor is resting will be the symbol renamed. If no new
+  name is given, a prompt will open to request one. `"` and `|` in a name given
+  to the command must be escaped with a backslash.
 
   The rename operation will not save modified buffers when 'hidden' is on
   unless |g:ale_save_hidden| is `true` or `1`.
