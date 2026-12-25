@@ -91,4 +91,16 @@ Execute(uv is detected when python_black_auto_uv is set):
   AssertEqual
   \ {'command': ale#Escape('uv') . ' run black --stdin-filename '.fname.' -'},
   \ ale#fixers#black#Fix(bufnr(''))
-  
+
+Execute(The black callback should support fixing a range of lines):
+  call ale#test#SetFilename('../test-files/python/no_uv/whatever.py')
+
+  let fname = ale#Escape(ale#path#Simplify(g:dir .'/../test-files/python/no_uv/whatever.py'))
+
+  AssertEqual
+  \ {
+  \   'cwd': '%s:h',
+  \   'command': ale#Escape('black') . ' --stdin-filename ' . fname . ' --line-ranges=2-4 -',
+  \   'fix_range': 1,
+  \ },
+  \ ale#fixers#black#Fix([bufnr(''), [2, 1], [4, 3]])

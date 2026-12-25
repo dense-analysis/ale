@@ -28,17 +28,25 @@ function! ale#fixers#autopep8#GetExecutable(buffer) abort
 endfunction
 
 function! ale#fixers#autopep8#Fix(buffer) abort
-    let l:executable = ale#fixers#autopep8#GetExecutable(a:buffer)
+    let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
+    let l:executable = ale#fixers#autopep8#GetExecutable(l:buffer)
 
     let l:exec_args = l:executable =~? '\(pipenv\|poetry\|uv\)$'
     \   ? ' run autopep8'
     \   : ''
 
-    let l:options = ale#Var(a:buffer, 'python_autopep8_options')
+    let l:options = ale#Var(l:buffer, 'python_autopep8_options')
 
-    return {
+    let l:result = {
     \   'command': ale#Escape(l:executable) . l:exec_args
     \       . ale#Pad(l:options)
+    \       . (l:start ? ' --line-range ' . l:start . ' ' . l:end : '')
     \       . ' -',
     \}
+
+    if l:start
+        let l:result.fix_range = 1
+    endif
+
+    return l:result
 endfunction

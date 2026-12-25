@@ -29,31 +29,40 @@ function! ale#fixers#black#GetExecutable(buffer) abort
 endfunction
 
 function! ale#fixers#black#Fix(buffer) abort
-    let l:executable = ale#fixers#black#GetExecutable(a:buffer)
+    let [l:buffer, l:start, l:end] = ale#fix#GetRange(a:buffer)
+    let l:executable = ale#fixers#black#GetExecutable(l:buffer)
     let l:cmd = [ale#Escape(l:executable)]
 
     if l:executable =~? '\(pipenv\|poetry\|uv\)$'
         call extend(l:cmd, ['run', 'black'])
     endif
 
-    let l:options = ale#Var(a:buffer, 'python_black_options')
+    let l:options = ale#Var(l:buffer, 'python_black_options')
 
     if !empty(l:options)
         call add(l:cmd, l:options)
     endif
 
-    let l:fname = expand('#' . a:buffer . '...')
+    let l:fname = expand('#' . l:buffer . '...')
     call add(l:cmd, '--stdin-filename '.ale#Escape(ale#path#Simplify(l:fname)))
 
-    if expand('#' . a:buffer . ':e') is? 'pyi'
+    if expand('#' . l:buffer . ':e') is? 'pyi'
         call add(l:cmd, '--pyi')
+    endif
+
+    if l:start
+        call add(l:cmd, '--line-ranges=' . l:start . '-' . l:end)
     endif
 
     call add(l:cmd, '-')
 
     let l:result = {'command': join(l:cmd, ' ')}
 
-    if ale#Var(a:buffer, 'python_black_change_directory')
+    if l:start
+        let l:result.fix_range = 1
+    endif
+
+    if ale#Var(l:buffer, 'python_black_change_directory')
         let l:result.cwd = '%s:h'
     endif
 
