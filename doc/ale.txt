@@ -3533,6 +3533,7 @@ documented in additional help files.
     css-beautify..........................|ale-css-css-beautify|
     dprint................................|ale-css-dprint|
     fecs..................................|ale-css-fecs|
+    oxfmt.................................|ale-css-oxfmt|
     prettier..............................|ale-css-prettier|
     stylelint.............................|ale-css-stylelint|
     vscodecss.............................|ale-css-vscode|
@@ -3640,6 +3641,7 @@ documented in additional help files.
     dprint................................|ale-graphql-dprint|
     eslint................................|ale-graphql-eslint|
     gqlint................................|ale-graphql-gqlint|
+    oxfmt.................................|ale-graphql-oxfmt|
     prettier..............................|ale-graphql-prettier|
   groovy..................................|ale-groovy-options|
     npm-groovy-lint.......................|ale-groovy-npm-groovy-lint|
@@ -3729,6 +3731,8 @@ documented in additional help files.
     importjs..............................|ale-javascript-importjs|
     jscs..................................|ale-javascript-jscs|
     jshint................................|ale-javascript-jshint|
+    oxfmt.................................|ale-javascript-oxfmt|
+    oxlint................................|ale-javascript-oxlint|
     prettier..............................|ale-javascript-prettier|
     prettier-eslint.......................|ale-javascript-prettier-eslint|
     prettier-standard.....................|ale-javascript-prettier-standard|
@@ -3748,11 +3752,13 @@ documented in additional help files.
     pytool................................|ale-json-pytool|
     jsonlint..............................|ale-json-jsonlint|
     jq....................................|ale-json-jq|
+    oxfmt.................................|ale-json-oxfmt|
     prettier..............................|ale-json-prettier|
     spectral..............................|ale-json-spectral|
     vscodejson............................|ale-json-vscode|
   json5...................................|ale-json5-options|
     eslint................................|ale-json5-eslint|
+    oxfmt.................................|ale-json5-oxfmt|
   jsonc...................................|ale-jsonc-options|
     biome.................................|ale-jsonc-biome|
     eslint................................|ale-jsonc-eslint|
@@ -3776,6 +3782,7 @@ documented in additional help files.
   less....................................|ale-less-options|
     dprint................................|ale-less-dprint|
     lessc.................................|ale-less-lessc|
+    oxfmt.................................|ale-less-oxfmt|
     prettier..............................|ale-less-prettier|
     stylelint.............................|ale-less-stylelint|
   lilypond................................|ale-lilypond-options|
@@ -4023,6 +4030,7 @@ documented in additional help files.
     scalastyle............................|ale-scala-scalastyle|
   scss....................................|ale-scss-options|
     dprint................................|ale-scss-dprint|
+    oxfmt.................................|ale-scss-oxfmt|
     prettier..............................|ale-scss-prettier|
     sasslint..............................|ale-scss-sasslint|
     stylelint.............................|ale-scss-stylelint|
@@ -4094,6 +4102,7 @@ documented in additional help files.
     thriftcheck...........................|ale-thrift-thriftcheck|
   toml....................................|ale-toml-options|
     dprint................................|ale-toml-dprint|
+    oxfmt.................................|ale-toml-oxfmt|
     tombi.................................|ale-toml-tombi|
   twig....................................|ale-twig-options|
     dprint................................|ale-twig-dprint|
@@ -4103,6 +4112,8 @@ documented in additional help files.
     deno..................................|ale-typescript-deno|
     dprint................................|ale-typescript-dprint|
     eslint................................|ale-typescript-eslint|
+    oxfmt.................................|ale-typescript-oxfmt|
+    oxlint................................|ale-typescript-oxlint|
     prettier..............................|ale-typescript-prettier|
     standard..............................|ale-typescript-standard|
     tslint................................|ale-typescript-tslint|
@@ -4155,6 +4166,7 @@ documented in additional help files.
     actionlint............................|ale-yaml-actionlint|
     circleci..............................|ale-yaml-circleci|
     dprint................................|ale-yaml-dprint|
+    oxfmt.................................|ale-yaml-oxfmt|
     prettier..............................|ale-yaml-prettier|
     spectral..............................|ale-yaml-spectral|
     swaglint..............................|ale-yaml-swaglint|
