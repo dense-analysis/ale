@@ -5,14 +5,18 @@ function! s:Directories(buffer) abort
     return ale#path#Upwards(expand('#' . a:buffer . ':p:h'))[:-2]
 endfunction
 
-function! ale#handlers#haskell#GetStackExecutable(bufnr) abort
-    for l:dir in s:Directories(a:bufnr)
+function! ale#handlers#haskell#GetStackRoot(buffer) abort
+    for l:dir in s:Directories(a:buffer)
         if filereadable(l:dir . '/stack.yaml')
-            return 'stack'
+            return l:dir
         endif
     endfor
 
-    return ''
+    return v:null
+endfunction
+
+function! ale#handlers#haskell#GetStackExecutable(bufnr) abort
+    return ale#handlers#haskell#GetStackRoot(a:bufnr) is v:null ? '' : 'stack'
 endfunction
 
 " Resolve relative import paths from the package, even in a larger workspace.

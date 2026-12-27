@@ -211,6 +211,8 @@ g:ale_haskell_stack_build_options
   Type: |String|
   Default: `'--fast'`
 
+  The stack-build linter runs in the directory of the nearest stack.yaml.
+
   We default to using `'--fast'`. Since Stack generates binaries, your
   programs will be slower unless you separately rebuild them outside of ALE.
 

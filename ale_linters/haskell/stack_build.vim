@@ -17,7 +17,8 @@ call ale#linter#Define('haskell', {
 \   'aliases': ['stack-build'],
 \   'output_stream': 'stderr',
 \   'executable': function('ale#handlers#haskell#GetStackExecutable'),
+\   'cwd': function('ale#handlers#haskell#GetStackRoot'),
 \   'command': function('ale_linters#haskell#stack_build#GetCommand'),
 \   'lint_file': 1,
-\   'callback': 'ale#handlers#haskell#HandleGHCFormat',
+\   'callback': 'ale#handlers#haskell_stack#HandleBuild',
 \})
