@@ -153,6 +153,7 @@ formatting.
   * [csslint](http://csslint.net/)
   * [dprint](https://dprint.dev)
   * [fecs](http://fecs.baidu.com/)
+  * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
   * [prettier](https://github.com/prettier/prettier)
   * [stylelint](https://github.com/stylelint/stylelint)
 * Cucumber
@@ -275,6 +276,7 @@ formatting.
   * [dprint](https://dprint.dev)
   * [eslint](http://eslint.org/)
   * [gqlint](https://github.com/happylinks/gqlint)
+  * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
   * [prettier](https://github.com/prettier/prettier)
 * Groovy
   * [npm-groovy-lint](https://github.com/nvuillam/npm-groovy-lint)
@@ -364,6 +366,8 @@ formatting.
   * [flow](https://flowtype.org/) :speech_balloon:
   * [jscs](https://jscs-dev.github.io/)
   * [jshint](http://jshint.com/)
+  * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
+  * [oxlint](https://oxc.rs/docs/guide/usage/linter.html)
   * [prettier](https://github.com/prettier/prettier)
   * [prettier-eslint](https://github.com/prettier/prettier-eslint-cli)
   * [prettier-standard](https://github.com/sheerun/prettier-standard)
@@ -385,6 +389,7 @@ formatting.
   * [jq](https://stedolan.github.io/jq/) :warning:
   * [json.tool](https://docs.python.org/3/library/json.html#module-json.tool) :warning:
   * [jsonlint](https://github.com/zaach/jsonlint)
+  * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
   * [prettier](https://github.com/prettier/prettier)
   * [spectral](https://github.com/stoplightio/spectral)
 * JSON5
@@ -420,6 +425,7 @@ formatting.
 * Less
   * [dprint](https://dprint.dev)
   * [lessc](https://www.npmjs.com/package/less)
+  * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
   * [prettier](https://github.com/prettier/prettier)
   * [stylelint](https://github.com/stylelint/stylelint)
 * LilyPond
@@ -699,6 +705,7 @@ formatting.
   * [scalastyle](http://www.scalastyle.org)
 * SCSS
   * [dprint](https://dprint.dev)
+  * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
   * [prettier](https://github.com/prettier/prettier)
   * [sass-lint](https://www.npmjs.com/package/sass-lint)
   * [scss-lint](https://github.com/brigade/scss-lint)
@@ -766,6 +773,7 @@ formatting.
   * [thriftcheck](https://github.com/pinterest/thriftcheck)
 * TOML
   * [dprint](https://dprint.dev)
+  * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
   * [tombi](https://tombi-toml.github.io/tombi/)
 * Twig
   * [dprint](https://dprint.dev)
@@ -776,6 +784,8 @@ formatting.
   * [dprint](https://dprint.dev/)
   * [eslint](http://eslint.org/)
   * [fecs](http://fecs.baidu.com/)
+  * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
+  * [oxlint](https://oxc.rs/docs/guide/usage/linter.html)
   * [prettier](https://github.com/prettier/prettier)
   * [standard](http://standardjs.com/)
   * [tslint](https://github.com/palantir/tslint)
@@ -832,6 +842,7 @@ formatting.
   * [circleci](https://circleci.com/docs/2.0/local-cli) :floppy_disk: :warning:
   * [dprint](https://dprint.dev)
   * [gitlablint](https://github.com/elijah-roberts/gitlab-lint)
+  * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
   * [prettier](https://github.com/prettier/prettier)
   * [spectral](https://github.com/stoplightio/spectral)
   * [swaglint](https://github.com/byCedric/swaglint) :warning: :speech_balloon:
