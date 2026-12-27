@@ -25,7 +25,12 @@ endfunction
 function! ale#preview#Show(lines, ...) abort
     let l:options = get(a:000, 0, {})
 
-    silent pedit ALEPreviewWindow
+    if !exists('t:ale_preview_path')
+        " Keep the preview separate from files in the working directory.
+        let t:ale_preview_path = ale#util#Tempname() . '_ALEPreviewWindow'
+    endif
+
+    execute 'silent noswapfile pedit ' . fnameescape(t:ale_preview_path)
     wincmd P
 
     setlocal modifiable

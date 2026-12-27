@@ -1,0 +1,30 @@
+Before:
+  let g:preview_original_directory = getcwd()
+  let g:preview_test_directory = ale#util#Tempname()
+  call mkdir(g:preview_test_directory, 'p')
+  execute 'cd ' . fnameescape(g:preview_test_directory)
+
+After:
+  silent! pclose!
+  silent! bwipeout! ALEPreviewWindow
+  execute 'cd ' . fnameescape(g:preview_original_directory)
+  call delete(g:preview_test_directory, 'rf')
+  unlet g:preview_original_directory g:preview_test_directory
+
+Execute(The preview should use a separate buffer from a file in the working directory):
+  call writefile(['Project file'], 'ALEPreviewWindow')
+  edit ALEPreviewWindow
+
+  call ale#preview#Show(['Preview contents'], {'stay_here': 1})
+
+  AssertEqual ['Project file'], getline(1, '$')
+  AssertEqual ['Preview contents'], ale#test#GetPreviewWindowText()
+
+Execute(Repeated previews should update the same window):
+  call ale#preview#Show(['Initial contents'])
+  let preview_buffer = bufnr('')
+
+  call ale#preview#Show(['Updated contents'])
+
+  AssertEqual preview_buffer, bufnr('')
+  AssertEqual ['Updated contents'], ale#test#GetPreviewWindowText()
