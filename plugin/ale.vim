@@ -326,7 +326,7 @@ command! -bar ALEComplete :call ale#completion#GetCompletions('ale-manual')
 command! -bar ALEImport :call ale#completion#Import()
 
 " Rename symbols using tsserver and LSP
-command! -bar -bang ALERename :call ale#rename#Execute()
+command! -bar -bang -nargs=? ALERename :call ale#rename#Execute(<q-args>)
 
 " Rename file using tsserver
 command! -bar -bang ALEFileRename :call ale#filerename#Execute()
