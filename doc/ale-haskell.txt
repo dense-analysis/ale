@@ -1,6 +1,14 @@
 ===============================================================================
 ALE Haskell Integration                                   *ale-haskell-options*
 
+The ghc, cabal-ghc, and stack-ghc linters run in the nearest directory
+containing a .cabal file, package.yaml, cabal.project, or stack.yaml. This
+keeps relative paths local to the package in a multi-package project.
+
+ALE adds the package's src directory to GHC's import path when present.
+For files outside src, such as app/Main.hs, ALE searches the file's own
+directory first. For a custom layout, start the options with `-i` to reset
+the search path, then add paths such as `-ilib`.
 
 ===============================================================================
 brittany                                                 *ale-haskell-brittany*

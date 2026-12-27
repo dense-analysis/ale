@@ -11,3 +11,16 @@ Execute(The options should be used in the command):
   let b:ale_haskell_cabal_ghc_options = 'foobar'
 
   AssertLinter 'cabal', 'cabal exec -- ghc foobar %t'
+
+Execute(Cabal should run in the package containing the module):
+  call ale#test#SetFilename('../test-files/haskell/haskell-simple-package/package-a/src/Foo/Baz.hs')
+
+  AssertLinterCwd ale#test#GetFilename('../test-files/haskell/haskell-simple-package/package-a')
+  AssertLinter 'cabal', 'cabal exec -- ghc -isrc -fno-code -v0 %t'
+
+Execute(A package should take precedence over the enclosing cabal.project):
+  call ale#test#SetFilename('../test-files/haskell/haskell-packages-project/package-a/app/Main.hs')
+  let b:ale_haskell_cabal_ghc_options = '-i -ilib -Wall'
+
+  AssertLinterCwd ale#test#GetFilename('../test-files/haskell/haskell-packages-project/package-a')
+  AssertLinter 'cabal', 'cabal exec -- ghc -i%s:h -isrc -i -ilib -Wall %t'

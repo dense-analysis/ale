@@ -5,9 +5,16 @@ After:
   call ale#assert#TearDownLinterTest()
 
 Execute(The default ghc command should be correct):
+  AssertLinterCwd v:null
   AssertLinter 'ghc', 'ghc -fno-code -v0 %t'
 
 Execute(The ghc options should be configurable):
   let b:ale_haskell_ghc_options = 'foobar'
 
   AssertLinter 'ghc', 'ghc foobar %t'
+
+Execute(GHC should find the package sources when editing a module in src):
+  call ale#test#SetFilename('../test-files/haskell/haskell-simple-package/package-a/src/Lib.hs')
+
+  AssertLinterCwd ale#test#GetFilename('../test-files/haskell/haskell-simple-package/package-a')
+  AssertLinter 'ghc', 'ghc -isrc -fno-code -v0 %t'
