@@ -66,3 +66,11 @@ Execute(uv is detected when python_autopep8_auto_uv is set):
   \   'command': ale#Escape('uv') . ' run autopep8 -',
   \ },
   \ ale#fixers#autopep8#Fix(bufnr(''))
+
+Execute(The autopep8 callback should support fixing a range of lines):
+  AssertEqual
+  \ {
+  \   'command': ale#Escape('xxxinvalid') . ' --line-range 2 4 -',
+  \   'fix_range': 1,
+  \ },
+  \ ale#fixers#autopep8#Fix([bufnr(''), [2, 1], [4, 3]])

@@ -59,3 +59,11 @@ Execute(uv is detected when python_yapf_auto_uv is set):
   \   'command': ale#Escape('uv') . ' run yapf',
   \ },
   \ ale#fixers#yapf#Fix(bufnr(''))
+
+Execute(The yapf callback should support fixing a range of lines):
+  AssertEqual
+  \ {
+  \   'command': ale#Escape('xxxinvalid') . ' --lines 2-4',
+  \   'fix_range': 1,
+  \ },
+  \ ale#fixers#yapf#Fix([bufnr(''), [2, 1], [4, 3]])

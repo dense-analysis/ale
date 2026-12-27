@@ -63,3 +63,18 @@ Execute(The clangformat callback should use local file instead of style options)
   \     . ' --some-option' . ' -style=file',
   \ },
   \ ale#fixers#clangformat#Fix(bufnr(''))
+
+Execute(The clangformat callback should support fixing a range of lines):
+  call ale#test#SetFilename('../test-files/c/dummy.c')
+  let g:ale_c_clangformat_options = '--some-option'
+  let g:ale_c_clangformat_style_option = ''
+  let g:ale_c_clangformat_use_local_file = 0
+
+  AssertEqual
+  \ {
+  \   'command': ale#Escape(g:ale_c_clangformat_executable)
+  \     . ' --assume-filename=' . ale#Escape(bufname(bufnr('')))
+  \     . ' --some-option --lines=2:4',
+  \   'fix_range': 1,
+  \ },
+  \ ale#fixers#clangformat#Fix([bufnr(''), [2, 1], [4, 3]])

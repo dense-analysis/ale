@@ -90,6 +90,90 @@ function! ale#fix#ApplyFixes(buffer, output) abort
     call ale#fix#ApplyQueuedFixes(a:buffer)
 endfunction
 
+function! s:IsFixingRange(buffer) abort
+    return has_key(get(g:ale_fix_buffer_data, a:buffer, {}), 'range')
+endfunction
+
+" Split the first argument for a fixer into [buffer, start_line, end_line].
+"
+" The line numbers will be 0 if the whole file is being fixed.
+function! ale#fix#GetRange(buffer) abort
+    return type(a:buffer) is v:t_list
+    \   ? [a:buffer[0], a:buffer[1][0], a:buffer[2][0]]
+    \   : [a:buffer, 0, 0]
+endfunction
+
+function! s:CallFixer(Function, buffer, input) abort
+    " Regular fixer commands accept (buffer, [input])
+    return ale#util#FunctionArgCount(a:Function) == 1
+    \   ? call(a:Function, [a:buffer])
+    \   : call(a:Function, [a:buffer, copy(a:input)])
+endfunction
+
+" Update the range for the lines from the previous fixer.
+"
+" Fixers can add, remove, or change lines in a range, and just outside of it.
+" The range will be extended to cover all of the lines that were changed.
+function! s:UpdateRange(range, lines) abort
+    let l:old_lines = a:range.lines
+    let l:index = 0
+
+    while l:index < a:range.start - 1
+    \&& get(a:lines, l:index, v:null) is# l:old_lines[l:index]
+        let l:index += 1
+    endwhile
+
+    let l:count = 0
+
+    while l:count < a:range.lines_after
+    \&& get(a:lines, -1 - l:count, v:null) is# l:old_lines[-1 - l:count]
+        let l:count += 1
+    endwhile
+
+    let a:range.start = l:index + 1
+    let a:range.lines_after = l:count
+    let a:range.lines = a:lines
+endfunction
+
+function! s:CallFixerForRange(Function, buffer, input) abort
+    let l:range = g:ale_fix_buffer_data[a:buffer].range
+
+    if l:range.lines isnot a:input
+        call s:UpdateRange(l:range, a:input)
+    endif
+
+    let l:end = len(a:input) - l:range.lines_after
+
+    " Stop if a previous fixer removed all of the lines.
+    if l:end < l:range.start
+        return 0
+    endif
+
+    let l:end_col = max([len(a:input[l:end - 1]), 1])
+
+    try
+        return s:CallFixer(
+        \   a:Function,
+        \   [a:buffer, [l:range.start, 1], [l:end, l:end_col]],
+        \   a:input,
+        \)
+    catch /^Vim\%((\a\+)\)\=:E\%(730\|745\):/
+        " Functions which only support buffer numbers can't handle the List.
+        return 0
+    endtry
+endfunction
+
+function! s:WarnAboutUnsupportedRange(buffer) abort
+    let l:data = g:ale_fix_buffer_data[a:buffer]
+
+    if s:IsFixingRange(a:buffer)
+    \&& !l:data.range.supported
+    \&& !l:data.ignore_file_changed_errors
+        " no-custom-checks
+        echom 'None of the fixers support fixing a range of lines'
+    endif
+endfunction
+
 function! s:HandleExit(job_info, buffer, job_output, data) abort
     let l:buffer_info = get(g:ale_fix_buffer_data, a:buffer, {})
 
@@ -130,6 +214,22 @@ function! s:HandleExit(job_info, buffer, job_output, data) abort
     \})
 endfunction
 
+" Given a result from a fixer called for a range of lines, return the result to
+" use, or 0 if the fixer doesn't support fixing ranges.
+function! s:GetRangeResult(buffer, result) abort
+    if type(a:result) isnot v:t_dict || !get(a:result, 'fix_range')
+        return 0
+    endif
+
+    let g:ale_fix_buffer_data[a:buffer].range.supported = 1
+
+    if has_key(a:result, 'new_lines')
+        return a:result.new_lines
+    endif
+
+    return !empty(get(a:result, 'command')) ? a:result : 0
+endfunction
+
 function! s:RunJob(result, options) abort
     if ale#command#IsDeferred(a:result)
         let a:result.result_callback = {x -> s:RunJob(x, a:options)}
@@ -140,10 +240,13 @@ function! s:RunJob(result, options) abort
     let l:buffer = a:options.buffer
     let l:input = a:options.input
     let l:fixer_name = a:options.fixer_name
+    let l:result = s:IsFixingRange(l:buffer)
+    \   ? s:GetRangeResult(l:buffer, a:result)
+    \   : a:result
 
-    if a:result is 0 || type(a:result) is v:t_list
-        if type(a:result) is v:t_list
-            let l:input = a:result
+    if l:result is 0 || type(l:result) is v:t_list
+        if type(l:result) is v:t_list
+            let l:input = l:result
         endif
 
         call s:RunFixer({
@@ -156,24 +259,24 @@ function! s:RunJob(result, options) abort
         return
     endif
 
-    let l:command = get(a:result, 'command', '')
+    let l:command = get(l:result, 'command', '')
 
     if empty(l:command)
         " If the command is empty, skip to the next item.
         call s:RunFixer({
         \   'buffer': l:buffer,
         \   'input': l:input,
-        \   'callback_index': a:options.callback_index,
+        \   'callback_index': a:options.callback_index + 1,
         \   'callback_list': a:options.callback_list,
         \})
 
         return
     endif
 
-    let l:read_temporary_file = get(a:result, 'read_temporary_file', 0)
-    let l:read_buffer = get(a:result, 'read_buffer', 1)
-    let l:output_stream = get(a:result, 'output_stream', 'stdout')
-    let l:cwd = get(a:result, 'cwd', v:null)
+    let l:read_temporary_file = get(l:result, 'read_temporary_file', 0)
+    let l:read_buffer = get(l:result, 'read_buffer', 1)
+    let l:output_stream = get(l:result, 'output_stream', 'stdout')
+    let l:cwd = get(l:result, 'cwd', v:null)
 
     if l:read_temporary_file
         let l:output_stream = 'none'
@@ -183,7 +286,7 @@ function! s:RunJob(result, options) abort
     \   'input': l:input,
     \   'callback_index': a:options.callback_index,
     \   'callback_list': a:options.callback_list,
-    \   'process_with': get(a:result, 'process_with', v:null),
+    \   'process_with': get(l:result, 'process_with', v:null),
     \   'read_temporary_file': l:read_temporary_file,
     \}])
     let l:run_result = ale#command#Run(l:buffer, l:command, l:Callback, {
@@ -212,6 +315,7 @@ function! s:RunFixer(options) abort
     let l:index = a:options.callback_index
 
     if len(a:options.callback_list) <= l:index
+        call s:WarnAboutUnsupportedRange(l:buffer)
         call ale#fix#ApplyFixes(l:buffer, l:input)
 
         return
@@ -222,10 +326,9 @@ function! s:RunFixer(options) abort
     " Record new jobs started as fixer jobs.
     call setbufvar(l:buffer, 'ale_job_type', 'fixer')
 
-    " Regular fixer commands accept (buffer, [input])
-    let l:result = ale#util#FunctionArgCount(l:Function) == 1
-    \   ? call(l:Function, [l:buffer])
-    \   : call(l:Function, [l:buffer, copy(l:input)])
+    let l:result = s:IsFixingRange(l:buffer)
+    \   ? s:CallFixerForRange(l:Function, l:buffer, l:input)
+    \   : s:CallFixer(l:Function, l:buffer, l:input)
 
     call s:RunJob(l:result, {
     \   'buffer': l:buffer,
@@ -344,6 +447,14 @@ endfunction
 "
 " Returns 0 if no fixes can be applied, and 1 if fixing can be done.
 function! ale#fix#Fix(buffer, fixing_flag, ...) abort
+    return call('ale#fix#FixRange', [a:buffer, a:fixing_flag, []] + a:000)
+endfunction
+
+" The same as ale#fix#Fix(), but only for the lines in [start_line, end_line].
+"
+" Fixers which don't support fixing ranges of lines will be skipped. The whole
+" file will be fixed if the range is empty.
+function! ale#fix#FixRange(buffer, fixing_flag, range, ...) abort
     if a:fixing_flag isnot# ''
     \&& a:fixing_flag isnot# '!'
     \&& a:fixing_flag isnot# 'save_file'
@@ -379,6 +490,16 @@ function! ale#fix#Fix(buffer, fixing_flag, ...) abort
     " Clean up any files we might have left behind from a previous run.
     call ale#command#RemoveManagedFiles(a:buffer)
     call ale#fix#InitBufferData(a:buffer, a:fixing_flag)
+
+    if !empty(a:range)
+        let l:lines = g:ale_fix_buffer_data[a:buffer].lines_before
+        let g:ale_fix_buffer_data[a:buffer].range = {
+        \   'start': a:range[0],
+        \   'lines': l:lines,
+        \   'lines_after': len(l:lines) - a:range[1],
+        \   'supported': 0,
+        \}
+    endif
 
     silent doautocmd <nomodeline> User ALEFixPre
 

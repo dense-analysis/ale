@@ -882,3 +882,13 @@ Expect(The extra line should be added):
   b
   c
   d
+
+Execute(ALEFix should skip fixers returning an empty command):
+  let g:ale_fixers.testft = [{-> {'command': ''}}, 'AddCarets']
+  ALEFix
+  call ale#test#FlushJobs()
+
+Expect(The next fixer should be run):
+  ^a
+  ^b
+  ^c

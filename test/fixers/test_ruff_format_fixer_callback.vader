@@ -97,3 +97,19 @@ Execute(uv is detected when python_ruff_format_auto_uv is set):
   \   'cwd': '%s:h',
   \   'command': ale#Escape('uv') . ' run ruff format --stdin-filename ' . fname . ' -'
   \ }
+
+Execute(The ruff callback should support fixing a range of lines):
+  let g:ale_python_ruff_format_change_directory = 0
+
+  call ale#test#SetFilename('../test-files/python/no_uv/whatever.py')
+
+  let fname = ale#Escape(ale#path#Simplify(g:dir .'/../test-files/python/no_uv/whatever.py'))
+
+  " The end of the range is exclusive for ruff.
+  AssertEqual
+  \ {
+  \   'cwd': '%s:h',
+  \   'command': ale#Escape('ruff') . ' format --stdin-filename ' . fname . ' --range=2-5 -',
+  \   'fix_range': 1,
+  \ },
+  \ ale#fixers#ruff_format#Fix([bufnr(''), [2, 1], [4, 3]])
