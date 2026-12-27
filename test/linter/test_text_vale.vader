@@ -1,15 +1,35 @@
 Before:
+  Save g:ale_vale_executable
+  Save g:ale_vale_options
+
+  unlet! g:ale_vale_executable
+  unlet! g:ale_vale_options
+
   call ale#assert#SetUpLinterTest('text', 'vale')
 
 After:
   call ale#assert#TearDownLinterTest()
 
+Execute(The Vale command should not include extra options by default):
+  AssertLinter 'vale', ale#Escape('vale') . ' --output=JSON %t'
+
 Execute(The Vale command should include extra options when configured):
-  let g:ale_vale_executable = 'vale'
-  let g:ale_vale_options = '--minAlertLevel=warning'
+  let g:ale_text_vale_options = '--minAlertLevel=warning'
+
   AssertLinter 'vale', ale#Escape('vale') . ' --minAlertLevel=warning --output=JSON %t'
 
-Execute(The Vale command should not include extra options by default):
-  let g:ale_vale_executable = 'vale'
-  let g:ale_vale_options = ''
-  AssertLinter 'vale', ale#Escape('vale') . ' --output=JSON %t'
+Execute(The Vale executable should be configurable):
+  let g:ale_text_vale_executable = '/opt/vale/bin/vale'
+
+  AssertLinter '/opt/vale/bin/vale', ale#Escape('/opt/vale/bin/vale') . ' --output=JSON %t'
+
+Execute(The old Vale option names should still work):
+  unlet! g:ale_text_vale_executable
+  unlet! g:ale_text_vale_options
+
+  let g:ale_vale_executable = '/opt/vale/bin/vale'
+  let g:ale_vale_options = '--minAlertLevel=warning'
+
+  runtime ale_linters/text/vale.vim
+
+  AssertLinter '/opt/vale/bin/vale', ale#Escape('/opt/vale/bin/vale') . ' --minAlertLevel=warning --output=JSON %t'
