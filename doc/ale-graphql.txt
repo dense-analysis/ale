@@ -3,6 +3,12 @@ ALE GraphQL Integration                                   *ale-graphql-options*
 
 
 ===============================================================================
+bun_fmt                                                   *ale-graphql-bun_fmt*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 dprint                                                     *ale-graphql-dprint*
 
 See |ale-dprint-options| and https://dprint.dev/plugins/pretty_graphql/.

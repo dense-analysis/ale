@@ -3,6 +3,12 @@ ALE Handlebars Integration                             *ale-handlebars-options*
 
 
 ===============================================================================
+bun_fmt                                                *ale-handlebars-bun_fmt*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 djlint                                                  *ale-handlebars-djlint*
 
 See |ale-html-djlint|

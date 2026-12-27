@@ -64,6 +64,18 @@ g:ale_biome_lsp_project_root
 
 
 ===============================================================================
+bun_fmt                                                *ale-typescript-bun_fmt*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
+bun_lint                                              *ale-typescript-bun_lint*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 cspell                                                  *ale-typescript-cspell*
 
 See |ale-cspell-options|

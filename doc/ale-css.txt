@@ -3,6 +3,12 @@ ALE CSS Integration                                           *ale-css-options*
 
 
 ===============================================================================
+bun_fmt                                                       *ale-css-bun_fmt*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 cspell                                                         *ale-css-cspell*
 
 See |ale-cspell-options|

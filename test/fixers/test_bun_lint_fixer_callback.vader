@@ -1,0 +1,72 @@
+Before:
+  Save g:ale_bun_executable
+  Save g:ale_bun_lint_options
+
+  unlet! g:ale_bun_executable
+  unlet! g:ale_bun_lint_options
+
+  let g:ale_bun_executable = 'bun'
+  let g:ale_bun_lint_options = ''
+
+  call ale#assert#SetUpFixerTest('javascript', 'bun_lint')
+
+After:
+  call ale#assert#TearDownFixerTest()
+
+Execute(The bun lint fixer should return the correct default values):
+  AssertFixer
+  \ {
+  \   'cwd': '%s:h',
+  \   'command': ale#Escape('bun')
+  \     . ' lint --no-script --no-warn-ignored --format json'
+  \     . ' --stdin --stdin-filename %s --fix-dry-run',
+  \   'process_with': 'ale#fixers#bun_lint#ProcessFixDryRunOutput',
+  \ }
+
+Execute(The bun lint fixer should use a configured executable):
+  let g:ale_bun_executable = '/path/with spaces/bun'
+
+  AssertFixer
+  \ {
+  \   'cwd': '%s:h',
+  \   'command': ale#Escape('/path/with spaces/bun')
+  \     . ' lint --no-script --no-warn-ignored --format json'
+  \     . ' --stdin --stdin-filename %s --fix-dry-run',
+  \   'process_with': 'ale#fixers#bun_lint#ProcessFixDryRunOutput',
+  \ }
+
+Execute(The bun lint fixer should include custom options):
+  let g:ale_bun_lint_options = '--config /path/to/eslint.mjs'
+
+  AssertFixer
+  \ {
+  \   'cwd': '%s:h',
+  \   'command': ale#Escape('bun')
+  \     . ' lint --config /path/to/eslint.mjs'
+  \     . ' --no-script --no-warn-ignored --format json'
+  \     . ' --stdin --stdin-filename %s --fix-dry-run',
+  \   'process_with': 'ale#fixers#bun_lint#ProcessFixDryRunOutput',
+  \ }
+
+Execute(The --fix-dry-run post-processor should handle JSON output correctly):
+  AssertEqual
+  \ [],
+  \ ale#fixers#bun_lint#ProcessFixDryRunOutput(bufnr(''), [])
+  AssertEqual
+  \ [],
+  \ ale#fixers#bun_lint#ProcessFixDryRunOutput(bufnr(''), [''])
+  AssertEqual
+  \ [],
+  \ ale#fixers#bun_lint#ProcessFixDryRunOutput(bufnr(''), ['[{"messages": []}]'])
+  AssertEqual
+  \ ['foo', 'bar'],
+  \ ale#fixers#bun_lint#ProcessFixDryRunOutput(
+  \   bufnr(''),
+  \   ['[{"messages": [], "output": "foo\nbar"}]']
+  \ )
+  AssertEqual
+  \ [],
+  \ ale#fixers#bun_lint#ProcessFixDryRunOutput(
+  \   bufnr(''),
+  \   ['error: Cannot load the configuration file']
+  \ )

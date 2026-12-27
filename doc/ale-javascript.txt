@@ -30,6 +30,18 @@ Check the docs over at |ale-typescript-biome|.
 
 
 ===============================================================================
+bun_fmt                                                *ale-javascript-bun_fmt*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
+bun_lint                                              *ale-javascript-bun_lint*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 clang-format                                       *ale-javascript-clangformat*
 
 See |ale-c-clangformat| for information about the available options.

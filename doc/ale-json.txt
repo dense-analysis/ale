@@ -9,6 +9,18 @@ Check the docs over at |ale-typescript-biome|.
 
 
 ===============================================================================
+bun_fmt                                                      *ale-json-bun_fmt*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
+bun_lint                                                    *ale-json-bun_lint*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 clang-format                                             *ale-json-clangformat*
 
 See |ale-c-clangformat| for information about the available options.

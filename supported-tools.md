@@ -148,6 +148,7 @@ formatting.
   * [crystal](https://crystal-lang.org/) :floppy_disk:
 * CSS
   * [VSCode CSS language server](https://github.com/hrsh7th/vscode-langservers-extracted)
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
   * [css-beautify](https://github.com/beautify-web/js-beautify)
   * [csslint](http://csslint.net/)
@@ -273,6 +274,7 @@ formatting.
 * Go HTML Templates
   * [djlint](https://djlint.com/)
 * GraphQL
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [dprint](https://dprint.dev)
   * [eslint](http://eslint.org/)
   * [gqlint](https://github.com/happylinks/gqlint)
@@ -287,6 +289,7 @@ formatting.
 * Haml
   * [haml-lint](https://github.com/brigade/haml-lint)
 * Handlebars
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [djlint](https://djlint.com/)
   * [ember-template-lint](https://github.com/rwjblue/ember-template-lint)
 * Haskell
@@ -314,6 +317,7 @@ formatting.
   * [VSCode HTML language server](https://github.com/hrsh7th/vscode-langservers-extracted)
   * [alex](https://github.com/get-alex/alex)
   * [angular](https://www.npmjs.com/package/@angular/language-server)
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
   * [djlint](https://www.djlint.com/)
   * [dprint](https://dprint.dev)
@@ -357,6 +361,8 @@ formatting.
   * [uncrustify](https://github.com/uncrustify/uncrustify)
 * JavaScript
   * [biome](https://biomejs.dev/)
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
+  * [bun_lint](https://bun.sh/docs/cli/lint)
   * [clang-format](https://clang.llvm.org/docs/ClangFormat.html)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
   * [deno](https://deno.land/)
@@ -381,6 +387,8 @@ formatting.
 * JSON
   * [VSCode JSON language server](https://github.com/hrsh7th/vscode-langservers-extracted)
   * [biome](https://biomejs.dev/)
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
+  * [bun_lint](https://bun.sh/docs/cli/lint)
   * [clang-format](https://clang.llvm.org/docs/ClangFormat.html)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell) :warning:
   * [dprint](https://dprint.dev)
@@ -393,9 +401,12 @@ formatting.
   * [prettier](https://github.com/prettier/prettier)
   * [spectral](https://github.com/stoplightio/spectral)
 * JSON5
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [eslint](http://eslint.org/) :warning:
 * JSONC
   * [biome](https://biomejs.dev/)
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
+  * [bun_lint](https://bun.sh/docs/cli/lint)
   * [eslint](http://eslint.org/) :warning:
 * Jsonnet
   * [jsonnet-lint](https://jsonnet.org/learning/tools.html) :speech_balloon:
@@ -423,6 +434,7 @@ formatting.
 * Lean 4
   * [lake](https://github.com/leanprover/lean4)
 * Less
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [dprint](https://dprint.dev)
   * [lessc](https://www.npmjs.com/package/less)
   * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
@@ -450,6 +462,8 @@ formatting.
   * [checkmake](https://github.com/mrtazz/checkmake)
 * Markdown
   * [alex](https://github.com/get-alex/alex)
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
+  * [bun_lint](https://bun.sh/docs/cli/lint)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
   * [dprint](https://dprint.dev)
   * [harper](https://github.com/elijah-potter/harper) :speech_balloon:
@@ -704,6 +718,7 @@ formatting.
   * [scalafmt](https://scalameta.org/scalafmt/)
   * [scalastyle](http://www.scalastyle.org)
 * SCSS
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [dprint](https://dprint.dev)
   * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
   * [prettier](https://github.com/prettier/prettier)
@@ -732,6 +747,7 @@ formatting.
 * SugarSS
   * [stylelint](https://github.com/stylelint/stylelint)
 * Svelte
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [dprint](https://dprint.dev)
   * [prettier](https://github.com/prettier/prettier)
   * [svelteserver](https://github.com/sveltejs/language-tools/tree/master/packages/language-server) :speech_balloon:
@@ -779,6 +795,8 @@ formatting.
   * [dprint](https://dprint.dev)
 * TypeScript
   * [biome](https://biomejs.dev/)
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
+  * [bun_lint](https://bun.sh/docs/cli/lint)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
   * [deno](https://deno.land/)
   * [dprint](https://dprint.dev/)
@@ -822,6 +840,7 @@ formatting.
   * [proselint](http://proselint.com/) :warning:
   * [write-good](https://github.com/btford/write-good) :warning:
 * Vue
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
   * [dprint](https://dprint.dev)
   * [prettier](https://github.com/prettier/prettier)
@@ -839,6 +858,7 @@ formatting.
   * [xmllint](http://xmlsoft.org/xmllint.html)
 * YAML
   * [actionlint](https://github.com/rhysd/actionlint)
+  * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [circleci](https://circleci.com/docs/2.0/local-cli) :floppy_disk: :warning:
   * [dprint](https://dprint.dev)
   * [gitlablint](https://github.com/elijah-roberts/gitlab-lint)

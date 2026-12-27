@@ -1,0 +1,111 @@
+Execute(The bun lint handler should parse JSON output correctly):
+  AssertEqual
+  \ [
+  \   {
+  \     'lnum': 1,
+  \     'end_lnum': 1,
+  \     'col': 7,
+  \     'end_col': 14,
+  \     'text': '''variable'' is assigned a value but never used.',
+  \     'code': 'no-unused-vars',
+  \     'type': 'W',
+  \   },
+  \   {
+  \     'lnum': 5,
+  \     'col': 15,
+  \     'text': 'Missing semicolon.',
+  \     'code': 'semi',
+  \     'type': 'E',
+  \   },
+  \ ],
+  \ ale#handlers#bun#HandleLint(bufnr(''), [
+  \ '[{"filePath":"foo.js","messages":[{"ruleId":"no-unused-vars","severity":1,"message":"''variable'' is assigned a value but never used.","line":1,"column":7,"endLine":1,"endColumn":15},{"ruleId":"semi","severity":2,"message":"Missing semicolon.","line":5,"column":15}]}]'
+  \ ])
+
+Execute(The bun lint handler should accept empty JSON output):
+  AssertEqual
+  \ [],
+  \ ale#handlers#bun#HandleLint(bufnr(''), ['[]'])
+
+Execute(The bun lint handler should handle parsing errors):
+  AssertEqual
+  \ [
+  \   {
+  \     'lnum': 1,
+  \     'col': 7,
+  \     'text': 'Parsing error: Unexpected token =',
+  \     'type': 'E',
+  \   },
+  \ ],
+  \ ale#handlers#bun#HandleLint(bufnr(''), [
+  \ '[{"filePath":"foo.js","messages":[{"ruleId":null,"fatal":true,"severity":2,"message":"Parsing error: Unexpected token =","line":1,"column":7}]}]'
+  \ ])
+
+Execute(The bun lint handler should report errors written to stderr):
+  AssertEqual
+  \ [
+  \   {
+  \     'lnum': 1,
+  \     'type': 'E',
+  \     'text': 'error: Cannot load the configuration file /path/to/eslint.config.mjs:',
+  \     'detail': "error: Cannot load the configuration file /path/to/eslint.config.mjs:\nBun v1.5.0 (macOS arm64)",
+  \   },
+  \ ],
+  \ ale#handlers#bun#HandleLint(bufnr(''), [
+  \   'error: Cannot load the configuration file /path/to/eslint.config.mjs:',
+  \   'Bun v1.5.0 (macOS arm64)',
+  \ ])
+
+Execute(The bun lint handler should report warnings written to stderr):
+  AssertEqual
+  \ [
+  \   {
+  \     'lnum': 1,
+  \     'type': 'W',
+  \     'text': 'warn: 1 rule in eslint.config.mjs is not supported: does-not-exist',
+  \     'detail': 'warn: 1 rule in eslint.config.mjs is not supported: does-not-exist',
+  \   },
+  \ ],
+  \ ale#handlers#bun#HandleLint(bufnr(''), [
+  \   'warn: 1 rule in eslint.config.mjs is not supported: does-not-exist',
+  \ ])
+
+Execute(The bun lint handler should report JSON and stderr output together):
+  AssertEqual
+  \ [
+  \   {
+  \     'lnum': 1,
+  \     'col': 1,
+  \     'end_lnum': 1,
+  \     'end_col': 12,
+  \     'text': 'Unexpected console statement.',
+  \     'code': 'no-console',
+  \     'type': 'E',
+  \   },
+  \   {
+  \     'lnum': 1,
+  \     'type': 'E',
+  \     'text': 'error: 1 rule in eslint.config.mjs is not supported: does-not-exist',
+  \     'detail': 'error: 1 rule in eslint.config.mjs is not supported: does-not-exist',
+  \   },
+  \ ],
+  \ ale#handlers#bun#HandleLint(bufnr(''), [
+  \ '[{"filePath":"foo.js","messages":[{"ruleId":"no-console","severity":2,"message":"Unexpected console statement.","line":1,"column":1,"endLine":1,"endColumn":13}]}]',
+  \ 'error: 1 rule in eslint.config.mjs is not supported: does-not-exist',
+  \ ])
+
+Execute(The bun lint handler should accept stderr lines starting with JSON values):
+  AssertEqual
+  \ [
+  \   {
+  \     'lnum': 1,
+  \     'type': 'E',
+  \     'text': 'error: Cannot load the configuration file /path/to/eslint.config.mjs:',
+  \     'detail': "error: Cannot load the configuration file /path/to/eslint.config.mjs:\n1 | export default []\n[not json]",
+  \   },
+  \ ],
+  \ ale#handlers#bun#HandleLint(bufnr(''), [
+  \   'error: Cannot load the configuration file /path/to/eslint.config.mjs:',
+  \   '1 | export default []',
+  \   '[not json]',
+  \ ])

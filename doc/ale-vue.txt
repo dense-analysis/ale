@@ -3,6 +3,12 @@ ALE Vue Integration                                           *ale-vue-options*
 
 
 ===============================================================================
+bun_fmt                                                       *ale-vue-bun_fmt*
+
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 cspell                                                         *ale-vue-cspell*
 
 See |ale-cspell-options|

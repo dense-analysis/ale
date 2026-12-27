@@ -3,6 +3,13 @@ ALE Svelte Integration                                     *ale-svelte-options*
 
 
 ===============================================================================
+bun_fmt                                                    *ale-svelte-bun_fmt*
+
+The `--svelte` flag is passed to `bun fmt` automatically for Svelte files.
+See |ale-bun-options| for information about the available options.
+
+
+===============================================================================
 dprint                                                      *ale-svelte-dprint*
 
 See |ale-dprint-options| and https://dprint.dev/plugins/markup_fmt/.
