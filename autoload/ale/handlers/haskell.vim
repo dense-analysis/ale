@@ -1,14 +1,67 @@
 " Author: w0rp <devw0rp@gmail.com>
-" Description: Error handling for the format GHC outputs.
+" Description: Haskell package discovery and GHC diagnostics.
 "
+function! s:Directories(buffer) abort
+    return ale#path#Upwards(expand('#' . a:buffer . ':p:h'))[:-2]
+endfunction
+
+function! ale#handlers#haskell#GetStackRoot(buffer) abort
+    for l:dir in s:Directories(a:buffer)
+        if filereadable(l:dir . '/stack.yaml')
+            return l:dir
+        endif
+    endfor
+
+    return v:null
+endfunction
+
 function! ale#handlers#haskell#GetStackExecutable(bufnr) abort
-    if ale#path#FindNearestFile(a:bufnr, 'stack.yaml') isnot# ''
-        return 'stack'
+    return ale#handlers#haskell#GetStackRoot(a:bufnr) is v:null ? '' : 'stack'
+endfunction
+
+" Resolve relative import paths from the package, even in a larger workspace.
+function! ale#handlers#haskell#GetGHCRoot(buffer) abort
+    for l:dir in s:Directories(a:buffer)
+        if filereadable(l:dir . '/stack.yaml')
+        \|| filereadable(l:dir . '/cabal.project')
+        \|| filereadable(l:dir . '/package.yaml')
+        \|| !empty(filter(glob(fnameescape(l:dir) . '/*.cabal', 1, 1), 'filereadable(v:val)'))
+            return l:dir
+        endif
+    endfor
+
+    return v:null
+endfunction
+
+function! ale#handlers#haskell#GetGHCCwd(buffer) abort
+    let l:root = ale#handlers#haskell#GetGHCRoot(a:buffer)
+
+    return l:root is v:null ? '%s:h' : l:root
+endfunction
+
+function! ale#handlers#haskell#GetGHCOptions(buffer, name) abort
+    let l:options = ale#Var(a:buffer, a:name)
+    let l:root = ale#handlers#haskell#GetGHCRoot(a:buffer)
+
+    if l:root is v:null
+        return l:options
     endif
 
-    " if there is no stack.yaml file, we don't use stack even if it exists,
-    " so we return '', because executable('') apparently always fails
-    return ''
+    let l:src = ale#path#Simplify(l:root . '/src')
+    let l:dirs = s:Directories(a:buffer)
+    let l:paths = ''
+
+    " Keep siblings of app/Main.hs visible when checking a temporary file.
+    " Under src, adding src/Foo would make Foo.Name shadow a module named Name.
+    if l:dirs[0] isnot# l:root && index(l:dirs, l:src) < 0
+        let l:paths = '-i%s:h '
+    endif
+
+    if isdirectory(l:src)
+        let l:paths .= '-isrc '
+    endif
+
+    return l:paths . l:options
 endfunction
 
 " Remember the directory used for temporary files for Vim.

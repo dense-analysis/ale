@@ -5,7 +5,7 @@ call ale#Set('haskell_cabal_ghc_options', '-fno-code -v0')
 
 function! ale_linters#haskell#cabal_ghc#GetCommand(buffer) abort
     return 'cabal exec -- ghc '
-    \   . ale#Var(a:buffer, 'haskell_cabal_ghc_options')
+    \   . ale#handlers#haskell#GetGHCOptions(a:buffer, 'haskell_cabal_ghc_options')
     \   . ' %t'
 endfunction
 
@@ -14,7 +14,7 @@ call ale#linter#Define('haskell', {
 \   'aliases': ['cabal-ghc'],
 \   'output_stream': 'stderr',
 \   'executable': 'cabal',
-\   'cwd': '%s:h',
+\   'cwd': function('ale#handlers#haskell#GetGHCCwd'),
 \   'command': function('ale_linters#haskell#cabal_ghc#GetCommand'),
 \   'callback': 'ale#handlers#haskell#HandleGHCFormat',
 \})

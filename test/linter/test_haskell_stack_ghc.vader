@@ -10,9 +10,15 @@ Execute(The linter should not be executed when there's no stack.yaml file):
 Execute(The linter should be executed when there is a stack.yaml file):
   call ale#test#SetFilename('../test-files/stack/test.hs')
 
-  AssertLinterCwd '%s:h'
+  AssertLinterCwd ale#test#GetFilename('../test-files/stack')
   AssertLinter 'stack', 'stack ghc -- -fno-code -v0 %t'
 
   let b:ale_haskell_stack_ghc_options = 'foobar'
 
   AssertLinter 'stack', 'stack ghc -- foobar %t'
+
+Execute(Stack should find src from app even with special characters in the path):
+  call ale#test#SetFilename('../test-files/haskell/stack, project [a]/app/Main.hs')
+
+  AssertLinterCwd ale#test#GetFilename('../test-files/haskell/stack, project [a]')
+  AssertLinter 'stack', 'stack ghc -- -i%s:h -isrc -fno-code -v0 %t'

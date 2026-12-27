@@ -11,3 +11,9 @@ Execute(The linter should be executed when there is a stack.yaml file):
   call ale#test#SetFilename('../test-files/stack/test.hs')
 
   AssertLinter 'stack', 'stack build --fast'
+
+Execute(Stack should build the workspace containing the buffer):
+  call ale#test#SetFilename('../test-files/stack/subproject/app/Main.hs')
+
+  AssertLinterCwd ale#test#GetFilename('../test-files/stack')
+  AssertLinter 'stack', 'stack build --fast'

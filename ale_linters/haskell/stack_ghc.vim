@@ -4,10 +4,9 @@
 call ale#Set('haskell_stack_ghc_options', '-fno-code -v0')
 
 function! ale_linters#haskell#stack_ghc#GetCommand(buffer) abort
-    return ale#handlers#haskell#GetStackExecutable(a:buffer)
-    \ . ' ghc -- '
-    \ . ale#Var(a:buffer, 'haskell_stack_ghc_options')
-    \ . ' %t'
+    return 'stack ghc -- '
+    \   . ale#handlers#haskell#GetGHCOptions(a:buffer, 'haskell_stack_ghc_options')
+    \   . ' %t'
 endfunction
 
 call ale#linter#Define('haskell', {
@@ -15,7 +14,7 @@ call ale#linter#Define('haskell', {
 \   'aliases': ['stack-ghc'],
 \   'output_stream': 'stderr',
 \   'executable': function('ale#handlers#haskell#GetStackExecutable'),
-\   'cwd': '%s:h',
+\   'cwd': function('ale#handlers#haskell#GetGHCCwd'),
 \   'command': function('ale_linters#haskell#stack_ghc#GetCommand'),
 \   'callback': 'ale#handlers#haskell#HandleGHCFormat',
 \})

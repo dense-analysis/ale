@@ -5,3 +5,32 @@ Execute(Escape stack should correctly identify a stack exec command):
   AssertEqual
   \ ale#Escape('stack') . ' exec ' . ale#Escape('hlint') . ' --',
   \ ale#handlers#haskell_stack#EscapeExecutable('stack', 'hlint')
+
+Execute(Stack build should keep interleaved diagnostics with their package):
+  call ale#test#SetFilename('web/app/Main.hs')
+
+  AssertEqual
+  \ [
+  \   {
+  \     'lnum': 3,
+  \     'col': 17,
+  \     'type': 'E',
+  \     'text': 'Variable not in scope: missingMessage',
+  \     'detail': '    Variable not in scope: missingMessage',
+  \   },
+  \ ],
+  \ ale#handlers#haskell_stack#HandleBuild(bufnr(''), [
+  \   'web        > web/app/Main.hs:3:17: error:',
+  \   'simple-tool> tool/app/Main.hs:5:2: warning:',
+  \   'web        >     Variable not in scope: missingMessage',
+  \   'simple-tool>     Unused import',
+  \ ])
+
+Execute(Stack build should also accept output without package prefixes):
+  call ale#test#SetFilename('app/Main.hs')
+
+  AssertEqual
+  \ [{'lnum': 4, 'col': 2, 'type': 'W', 'text': 'Unused import'}],
+  \ ale#handlers#haskell_stack#HandleBuild(bufnr(''), [
+  \   'app/Main.hs:4:2: warning: Unused import',
+  \ ])
