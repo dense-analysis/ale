@@ -16,12 +16,10 @@ Execute(The ruff callback should not change directory if the option is set to 0)
 
   silent execute 'file ' . fnameescape(file_path)
 
-  let fname = ale#Escape(ale#path#Simplify(file_path))
-
   AssertFixer
   \ {
   \   'cwd': '%s:h',
-  \   'command': ale#Escape(ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/env/' . b:bin_dir . '/ruff')) . ' format --stdin-filename ' . fname . ' -',
+  \   'command': ale#Escape(ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/env/' . b:bin_dir . '/ruff')) . ' format --stdin-filename %s -',
   \ }
 
 Execute(The ruff callback should respect custom options):
@@ -31,13 +29,11 @@ Execute(The ruff callback should respect custom options):
 
   silent execute 'file ' . fnameescape(file_path)
 
-  let fname = ale#Escape(ale#path#Simplify(file_path))
-
   AssertFixer
   \ {
   \   'cwd': ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/subdir'),
   \   'command': ale#Escape(ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/env/' . b:bin_dir . '/ruff'))
-  \     . ' format --ignore F401 -q --stdin-filename '. fname . ' -',
+  \     . ' format --ignore F401 -q --stdin-filename %s -',
   \ }
 
 Execute(Pipenv is detected when python_ruff_format_auto_pipenv is set):
@@ -48,12 +44,10 @@ Execute(Pipenv is detected when python_ruff_format_auto_pipenv is set):
 
   call ale#test#SetFilename(file_path)
 
-  let fname = ale#Escape(ale#path#Simplify(g:dir . '/'. file_path))
-
   AssertFixer
   \ {
   \   'cwd': '%s:h',
-  \   'command': ale#Escape('pipenv') . ' run ruff format --stdin-filename ' . fname . ' -'
+  \   'command': ale#Escape('pipenv') . ' run ruff format --stdin-filename %s -'
   \ }
 
 Execute(Poetry is detected when python_ruff_auto_poetry is set):
@@ -62,12 +56,10 @@ Execute(Poetry is detected when python_ruff_auto_poetry is set):
 
   call ale#test#SetFilename('../test-files/python/poetry/whatever.py')
 
-  let fname = ale#Escape(ale#path#Simplify(g:dir .'/../test-files/python/poetry/whatever.py'))
-
   AssertFixer
   \ {
   \   'cwd': '%s:h',
-  \   'command': ale#Escape('poetry') . ' run ruff format --stdin-filename ' . fname . ' -'
+  \   'command': ale#Escape('poetry') . ' run ruff format --stdin-filename %s -'
   \ }
 
 Execute(Poetry is detected when python_ruff_format_auto_poetry is set, and cwd respects change_directory option):
@@ -76,12 +68,10 @@ Execute(Poetry is detected when python_ruff_format_auto_poetry is set, and cwd r
 
   call ale#test#SetFilename('../test-files/python/poetry/whatever.py')
 
-  let fname = ale#Escape(ale#path#Simplify(g:dir .'/../test-files/python/poetry/whatever.py'))
-
   AssertFixer
   \ {
   \   'cwd': ale#path#Simplify(g:dir . '/../test-files/python/poetry'),
-  \   'command': ale#Escape('poetry') . ' run ruff format --stdin-filename ' . fname . ' -'
+  \   'command': ale#Escape('poetry') . ' run ruff format --stdin-filename %s -'
   \ }
 
 Execute(uv is detected when python_ruff_format_auto_uv is set):
@@ -90,12 +80,10 @@ Execute(uv is detected when python_ruff_format_auto_uv is set):
 
   call ale#test#SetFilename('../test-files/python/uv/whatever.py')
 
-  let fname = ale#Escape(ale#path#Simplify(g:dir .'/../test-files/python/uv/whatever.py'))
-
   AssertFixer
   \ {
   \   'cwd': '%s:h',
-  \   'command': ale#Escape('uv') . ' run ruff format --stdin-filename ' . fname . ' -'
+  \   'command': ale#Escape('uv') . ' run ruff format --stdin-filename %s -'
   \ }
 
 Execute(The ruff callback should support fixing a range of lines):
@@ -103,13 +91,11 @@ Execute(The ruff callback should support fixing a range of lines):
 
   call ale#test#SetFilename('../test-files/python/no_uv/whatever.py')
 
-  let fname = ale#Escape(ale#path#Simplify(g:dir .'/../test-files/python/no_uv/whatever.py'))
-
   " The end of the range is exclusive for ruff.
   AssertEqual
   \ {
   \   'cwd': '%s:h',
-  \   'command': ale#Escape('ruff') . ' format --stdin-filename ' . fname . ' --range=2-5 -',
+  \   'command': ale#Escape('ruff') . ' format --stdin-filename %s --range=2-5 -',
   \   'fix_range': 1,
   \ },
   \ ale#fixers#ruff_format#Fix([bufnr(''), [2, 1], [4, 3]])
