@@ -14,7 +14,7 @@ function! ale_linters#haskell#hls#FindRootFile(buffer) abort
     \ 'hie.yaml'
     \ ]
 
-    for l:path in ale#path#Upwards(expand('#' . a:buffer . ':p:h'))
+    for l:path in ale#path#SearchDirectories(a:buffer)
         for l:root_file in l:serach_root_files
             if filereadable(l:path . '/' . l:root_file)
                 " Add on / so fnamemodify(..., ':h') below keeps the path.
@@ -33,10 +33,8 @@ function! ale_linters#haskell#hls#GetProjectRoot(buffer) abort
     " If it's empty, search for the cabal file
     if empty(l:project_file)
         " Search all of the paths except for the root filesystem path.
-        let l:paths = join(
-        \   ale#path#Upwards(expand('#' . a:buffer . ':p:h'))[:-2],
-        \   ','
-        \)
+        let l:directories = ale#path#Upwards(expand('#' . a:buffer . ':p:h'))[:-2]
+        let l:paths = join(ale#path#SearchDirectories(a:buffer, l:directories), ',')
         let l:project_file = globpath(l:paths, '*.cabal')
     endif
 

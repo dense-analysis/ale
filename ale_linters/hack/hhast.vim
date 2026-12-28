@@ -13,7 +13,7 @@ function! ale_linters#hack#hhast#GetProjectRoot(buffer) abort
     endif
 
     let l:root = fnamemodify(l:hhconfig, ':h')
-    let l:hhast_config = findfile('hhast-lint.json', l:root)
+    let l:hhast_config = ale#path#FindFileInDirectories('hhast-lint.json', [l:root])
 
     return !empty(l:hhast_config) ? l:root : ''
 endfunction
@@ -21,7 +21,7 @@ endfunction
 function! ale_linters#hack#hhast#GetExecutable(buffer) abort
     let l:root = ale_linters#hack#hhast#GetProjectRoot(a:buffer)
     let l:relative = ale#Var(a:buffer, 'hack_hhast_executable')
-    let l:absolute = findfile(l:relative, l:root)
+    let l:absolute = ale#path#FindFileInDirectories(l:relative, [l:root])
 
     return !empty(l:absolute) ? l:absolute : ''
 endfunction

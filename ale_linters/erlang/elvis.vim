@@ -38,7 +38,7 @@ endfunction
 function! s:GetCwd(buffer) abort
     let l:markers = ['elvis.config', 'rebar.lock', 'erlang.mk']
 
-    for l:path in ale#path#Upwards(expand('#' . a:buffer . ':p:h'))
+    for l:path in ale#path#SearchDirectories(a:buffer)
         for l:marker in l:markers
             if filereadable(l:path . '/' . l:marker)
                 return l:path

@@ -16,13 +16,9 @@ function! ale_linters#markdown#marksman#GetProjectRoot(buffer) abort
     endif
 
     " Find nearest .git/ directory
-    let l:project_root = finddir('.git/..', expand('#' . a:buffer . '...').';')
+    let l:path = expand('#' . a:buffer . '...') . ';'
 
-    if !empty(l:project_root)
-        return l:project_root
-    endif
-
-    return ''
+    return ale#path#FindNearestDirectory(a:buffer, '.git/..', l:path)
 endfunction
 
 call ale#linter#Define('markdown', {

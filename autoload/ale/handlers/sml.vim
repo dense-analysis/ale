@@ -12,7 +12,7 @@ function! ale#handlers#sml#GetCmFile(buffer) abort
 
     let l:cmfile = ''
 
-    for l:path in ale#path#Upwards(expand('#' . a:buffer . ':p:h'))
+    for l:path in ale#path#SearchDirectories(a:buffer)
         let l:results = glob(l:path . '/' . l:pattern, 0, l:as_list)
 
         if len(l:results) > 0

@@ -244,7 +244,7 @@ function! ale#c#FindCompileCommands(buffer) abort
     endif
 
     " Search in build directories if we can't find it in the project.
-    for l:path in ale#path#Upwards(expand('#' . a:buffer . ':p:h'))
+    for l:path in ale#path#SearchDirectories(a:buffer)
         for l:dirname in ale#Var(a:buffer, 'c_build_dir_names')
             let l:c_build_dir = ale#path#GetAbsPath(l:path, l:dirname)
             let l:json_file = l:c_build_dir . s:sep . 'compile_commands.json'

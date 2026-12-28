@@ -2434,6 +2434,23 @@ g:ale_save_hidden
   code actions or rename operations, such as through `:ALERename` or
   `:ALEOrganizeImports`.
 
+                                          *ale-options.search_stop_directories*
+                                                *g:ale_search_stop_directories*
+                                                *b:ale_search_stop_directories*
+search_stop_directories
+g:ale_search_stop_directories
+  Type: |List|
+  Default: `[]`
+
+  A list of absolute directories where ALE stops searching upward for files,
+  executables, and project roots. The search includes the closest listed
+  ancestor and ends there. An empty list allows searches up to the filesystem
+  root. A buffer setting overrides the global list.
+
+  Set the following option to keep searches within your home directory. >
+    let g:ale_search_stop_directories = [$HOME]
+<
+
                                                      *ale-options.set_balloons*
                                                            *g:ale_set_balloons*
                                                            *b:ale_set_balloons*

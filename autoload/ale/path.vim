@@ -40,13 +40,39 @@ function! ale#path#RemoveDriveLetter(path) abort
     \   : ale#path#Simplify(a:path)
 endfunction
 
+function! s:JoinSearchDirectories(directories) abort
+    return join(map(copy(a:directories), {_, dir -> escape(dir, ' ,;')}), ',')
+endfunction
+
+" Search only the given directories, in order.
+function! ale#path#FindFileInDirectories(filename, directories) abort
+    " no-custom-checks
+    return findfile(a:filename, s:JoinSearchDirectories(a:directories))
+endfunction
+
+function! s:UpwardSearchPath(buffer, ...) abort
+    let l:filename = fnamemodify(bufname(a:buffer), ':p')
+
+    if !empty(ale#Var(a:buffer, 'search_stop_directories'))
+        let l:directories = ale#path#Upwards(fnamemodify(l:filename, ':h'))
+        let l:search = ale#path#SearchDirectories(a:buffer, l:directories)
+
+        if l:search isnot l:directories
+            " An explicit path list also handles literal semicolons in directories.
+            return s:JoinSearchDirectories(l:search)
+        endif
+    endif
+
+    let l:path = get(a:000, 0, '')
+
+    return empty(l:path) ? fnameescape(l:filename) . ';' : l:path
+endfunction
+
 " Given a buffer and a filename, find the nearest file by searching upwards
 " through the paths relative to the given buffer.
 function! ale#path#FindNearestFile(buffer, filename) abort
-    let l:buffer_filename = fnamemodify(bufname(a:buffer), ':p')
-    let l:buffer_filename = fnameescape(l:buffer_filename)
-
-    let l:relative_path = findfile(a:filename, l:buffer_filename . ';')
+    " no-custom-checks
+    let l:relative_path = findfile(a:filename, s:UpwardSearchPath(a:buffer))
 
     if !empty(l:relative_path)
         return ale#path#Simplify(resolve(fnamemodify(l:relative_path, ':p')))
@@ -56,12 +82,16 @@ function! ale#path#FindNearestFile(buffer, filename) abort
 endfunction
 
 " Given a buffer and a directory name, find the nearest directory by searching upwards
-" through the paths relative to the given buffer.
-function! ale#path#FindNearestDirectory(buffer, directory_name) abort
-    let l:buffer_filename = fnamemodify(bufname(a:buffer), ':p')
-    let l:buffer_filename = fnameescape(l:buffer_filename)
+" through the paths relative to the given buffer. Pass a Vim search path as
+" the third argument to use it by default and keep the path returned by Vim.
+function! ale#path#FindNearestDirectory(buffer, directory_name, ...) abort
+    let l:path = s:UpwardSearchPath(a:buffer, get(a:000, 0, ''))
+    " no-custom-checks
+    let l:relative_path = finddir(a:directory_name, l:path)
 
-    let l:relative_path = finddir(a:directory_name, l:buffer_filename . ';')
+    if a:0
+        return l:relative_path
+    endif
 
     if !empty(l:relative_path)
         return ale#path#Simplify(resolve(fnamemodify(l:relative_path, ':p')) . '/')
@@ -73,11 +103,11 @@ endfunction
 " Given a buffer and a filename, find the nearest file or directory by
 " searching upwards through the paths relative to the given buffer.
 function! ale#path#FindNearestFileOrDirectory(buffer, filename) abort
-    let l:buffer_filename = fnamemodify(bufname(a:buffer), ':p')
-    let l:buffer_filename = fnameescape(l:buffer_filename)
-
-    let l:relative_path_file = findfile(a:filename, l:buffer_filename . ';')
-    let l:relative_path_dir = finddir(a:filename, l:buffer_filename . ';')
+    let l:search_path = s:UpwardSearchPath(a:buffer)
+    " no-custom-checks
+    let l:relative_path_file = findfile(a:filename, l:search_path)
+    " no-custom-checks
+    let l:relative_path_dir = finddir(a:filename, l:search_path)
 
     " If we find both a file and directory, choose the shorter response by
     " making the longer one empty instead.
@@ -299,6 +329,33 @@ function! ale#path#Upwards(path) abort
     endif
 
     return l:path_list
+endfunction
+
+function! s:NormalizeSearchDirectory(path) abort
+    return substitute(ale#path#Simplify(a:path), '[/\\]\+$', '', '')
+endfunction
+
+" Bound an upward file search at the nearest configured ancestor, inclusive.
+" An explicit directory list can be passed for searches with a different start.
+function! ale#path#SearchDirectories(buffer, ...) abort
+    let l:directories = a:0
+    \   ? a:1
+    \   : ale#path#Upwards(expand('#' . a:buffer . ':p:h'))
+    let l:stops = ale#Var(a:buffer, 'search_stop_directories')
+
+    if !empty(l:stops)
+        let l:stops = map(copy(l:stops), {_, path -> s:NormalizeSearchDirectory(path)})
+
+        for l:index in range(len(l:directories))
+            let l:directory = s:NormalizeSearchDirectory(l:directories[l:index])
+
+            if index(l:stops, l:directory, 0, s:is_windows) >= 0
+                return l:directories[:l:index]
+            endif
+        endfor
+    endif
+
+    return l:directories
 endfunction
 
 " Convert a filesystem path to a file:// URI

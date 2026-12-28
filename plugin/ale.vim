@@ -111,6 +111,8 @@ let g:ale_filename_mappings = get(g:, 'ale_filename_mappings', {})
 " This Dictionary configures the default project roots for various linters.
 let g:ale_root = get(g:, 'ale_root', {})
 
+let g:ale_search_stop_directories = get(g:, 'ale_search_stop_directories', [])
+
 " A List of VCS root markers to use for project root detection.
 let g:ale_vcs_root = get(g:, 'ale_vcs_root', [
 \   'git',

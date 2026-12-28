@@ -22,7 +22,7 @@ let g:ale_virtualenv_dir_names = get(g:, 'ale_virtualenv_dir_names', [
 \])
 
 function! ale#python#FindProjectRootIni(buffer) abort
-    for l:path in ale#path#Upwards(expand('#' . a:buffer . ':p:h'))
+    for l:path in ale#path#SearchDirectories(a:buffer)
         " If you change this, update ale-python-root documentation.
         if filereadable(l:path . '/MANIFEST.in')
         \|| filereadable(l:path . '/setup.cfg')
@@ -68,7 +68,7 @@ function! ale#python#FindProjectRoot(buffer) abort
         return l:ini_root
     endif
 
-    for l:path in ale#path#Upwards(expand('#' . a:buffer . ':p:h'))
+    for l:path in ale#path#SearchDirectories(a:buffer)
         if !filereadable(l:path . '/__init__.py')
             return resolve(l:path)
         endif
@@ -79,7 +79,7 @@ endfunction
 
 " Given a buffer number, find a virtualenv path for Python.
 function! ale#python#FindVirtualenv(buffer) abort
-    for l:path in ale#path#Upwards(expand('#' . a:buffer . ':p:h'))
+    for l:path in ale#path#SearchDirectories(a:buffer)
         " Skip empty path components returned in MSYS.
         if empty(l:path)
             continue
@@ -193,15 +193,15 @@ endfunction
 
 " Detects whether a pipenv environment is present.
 function! ale#python#PipenvPresent(buffer) abort
-    return findfile('Pipfile.lock', expand('#' . a:buffer . ':p:h') . ';') isnot# ''
+    return ale#path#FindNearestFile(a:buffer, 'Pipfile.lock') isnot# ''
 endfunction
 
 " Detects whether a poetry environment is present.
 function! ale#python#PoetryPresent(buffer) abort
-    return findfile('poetry.lock', expand('#' . a:buffer . ':p:h') . ';') isnot# ''
+    return ale#path#FindNearestFile(a:buffer, 'poetry.lock') isnot# ''
 endfunction
 
 " Detects whether a uv environment is present.
 function! ale#python#UvPresent(buffer) abort
-    return findfile('uv.lock', expand('#' . a:buffer . ':p:h') . ';') isnot# ''
+    return ale#path#FindNearestFile(a:buffer, 'uv.lock') isnot# ''
 endfunction

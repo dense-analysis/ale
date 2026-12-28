@@ -10,10 +10,8 @@ function! ale_linters#haskell#hie#GetProjectRoot(buffer) abort
     " If it's empty, search for the cabal file
     if empty(l:project_file)
         " Search all of the paths except for the root filesystem path.
-        let l:paths = join(
-        \   ale#path#Upwards(expand('#' . a:buffer . ':p:h'))[:-2],
-        \   ','
-        \)
+        let l:directories = ale#path#Upwards(expand('#' . a:buffer . ':p:h'))[:-2]
+        let l:paths = join(ale#path#SearchDirectories(a:buffer, l:directories), ',')
         let l:project_file = globpath(l:paths, '*.cabal')
     endif
 

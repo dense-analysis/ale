@@ -2,7 +2,9 @@
 " Description: Haskell package discovery and GHC diagnostics.
 "
 function! s:Directories(buffer) abort
-    return ale#path#Upwards(expand('#' . a:buffer . ':p:h'))[:-2]
+    let l:directories = ale#path#Upwards(expand('#' . a:buffer . ':p:h'))[:-2]
+
+    return ale#path#SearchDirectories(a:buffer, l:directories)
 endfunction
 
 function! ale#handlers#haskell#GetStackRoot(buffer) abort
