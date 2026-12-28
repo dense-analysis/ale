@@ -3,23 +3,23 @@ scriptencoding utf8
 " Description: This module implements error/warning highlighting.
 
 if !hlexists('ALEError')
-    highlight link ALEError SpellBad
+    highlight default link ALEError SpellBad
 endif
 
 if !hlexists('ALEStyleError')
-    highlight link ALEStyleError ALEError
+    highlight default link ALEStyleError ALEError
 endif
 
 if !hlexists('ALEWarning')
-    highlight link ALEWarning SpellCap
+    highlight default link ALEWarning SpellCap
 endif
 
 if !hlexists('ALEStyleWarning')
-    highlight link ALEStyleWarning ALEWarning
+    highlight default link ALEStyleWarning ALEWarning
 endif
 
 if !hlexists('ALEInfo')
-    highlight link ALEInfo ALEWarning
+    highlight default link ALEInfo ALEWarning
 endif
 
 " The maximum number of items for the second argument of matchaddpos()

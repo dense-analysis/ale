@@ -4,23 +4,23 @@ scriptencoding utf-8
 " Description: Shows lint message for the current line as virtualtext, if any
 
 if !hlexists('ALEVirtualTextError')
-    highlight link ALEVirtualTextError Comment
+    highlight default link ALEVirtualTextError Comment
 endif
 
 if !hlexists('ALEVirtualTextStyleError')
-    highlight link ALEVirtualTextStyleError ALEVirtualTextError
+    highlight default link ALEVirtualTextStyleError ALEVirtualTextError
 endif
 
 if !hlexists('ALEVirtualTextWarning')
-    highlight link ALEVirtualTextWarning Comment
+    highlight default link ALEVirtualTextWarning Comment
 endif
 
 if !hlexists('ALEVirtualTextStyleWarning')
-    highlight link ALEVirtualTextStyleWarning ALEVirtualTextWarning
+    highlight default link ALEVirtualTextStyleWarning ALEVirtualTextWarning
 endif
 
 if !hlexists('ALEVirtualTextInfo')
-    highlight link ALEVirtualTextInfo ALEVirtualTextWarning
+    highlight default link ALEVirtualTextInfo ALEVirtualTextWarning
 endif
 
 let g:ale_virtualtext_prefix =
