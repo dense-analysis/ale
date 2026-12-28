@@ -450,8 +450,8 @@ in the sign gutter, with the names `ALEErrorSign` and `ALEWarningSign`.
 These colors can be customised, or even removed completely:
 
 ```vim
-highlight clear ALEErrorSign
-highlight clear ALEWarningSign
+highlight link ALEErrorSign NONE
+highlight link ALEWarningSign NONE
 ```
 
 You can configure the sign gutter open at all times, if you wish.

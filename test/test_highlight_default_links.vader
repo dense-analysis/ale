@@ -13,7 +13,9 @@ After:
 
   delfunction GetHighlightLink
 
-  " Put back what `:highlight clear` removed for the other tests.
+  " Restore the default links, and put back what `:highlight clear` removes
+  " for the other tests.
+  highlight clear
   hi link aleerrorline spellbad
   call ale#sign#SetUpDefaultColumnWithoutErrorsHighlight()
 
@@ -44,3 +46,8 @@ Execute(The default highlight links should survive loading a colorscheme):
   AssertEqual
   \ b:expected_links,
   \ map(copy(b:expected_links), 'GetHighlightLink(v:key)')
+
+Execute(A default highlight link should be removable after ALE has loaded):
+  highlight link ALEErrorSign NONE
+
+  AssertEqual '', GetHighlightLink('ALEErrorSign')
