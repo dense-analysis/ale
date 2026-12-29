@@ -482,6 +482,8 @@ Notes:
   * dprint
 * NASM
   * `nasm`!!
+* nginx
+  * `nginxfmt`
 * Nickel
   * `nickel_format`
 * Nim
