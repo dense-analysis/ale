@@ -53,6 +53,22 @@ Execute(Workspace detection cannot search past a stop directory):
   call OpenCrate('crate', [])
   AssertLSPProject ale#path#Simplify(g:rust_workspace_dir . '/crate')
 
+Execute(Workspace detection respects a stop at a symlinked crate):
+  if has('unix')
+    call CreateWorkspace('', ['members = ["crate"]'])
+    call OpenCrate('crate', [])
+    call system('ln -s ' . ale#Escape(g:rust_workspace_dir . '/crate')
+    \ . ' ' . ale#Escape(g:rust_workspace_dir . '/linked-crate'))
+    AssertEqual 0, v:shell_error
+
+    let g:ale_search_stop_directories = [g:rust_workspace_dir . '/linked-crate']
+    call ale#test#SetFilename(g:rust_workspace_dir . '/linked-crate/src/lib.rs')
+    AssertLSPProject ale#path#Simplify(g:rust_workspace_dir . '/crate')
+
+    call ale#test#SetFilename(g:rust_workspace_dir . '/crate/src/lib.rs')
+    AssertLSPProject g:rust_workspace_dir
+  endif
+
 Execute(Crates in the workspace of another crate should use its root):
   call OpenCrate('', ['', '[workspace]', 'members = ["one"]'])
   AssertLSPProject g:rust_workspace_dir

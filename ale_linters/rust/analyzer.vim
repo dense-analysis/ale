@@ -31,9 +31,7 @@ endfunction
 " Find the root of the workspace a crate belongs to, by the same rules as Cargo.
 " The crates in a workspace can then share one rust-analyzer server.
 function! s:FindWorkspaceRoot(buffer, crate_root) abort
-    let l:directories = ale#path#Upwards(a:crate_root)
-
-    for l:dir in ale#path#SearchDirectories(a:buffer, l:directories)
+    for l:dir in ale#path#SearchDirectoriesFromResolvedPath(a:buffer, a:crate_root)
         let l:cargo_file = l:dir . '/Cargo.toml'
 
         if !filereadable(l:cargo_file)

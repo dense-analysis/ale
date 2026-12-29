@@ -358,6 +358,30 @@ function! ale#path#SearchDirectories(buffer, ...) abort
     return l:directories
 endfunction
 
+" Bound a search from a resolved project marker by the buffer's stop directory.
+function! ale#path#SearchDirectoriesFromResolvedPath(buffer, directory) abort
+    let l:directories = ale#path#Upwards(a:directory)
+
+    if empty(ale#Var(a:buffer, 'search_stop_directories'))
+        return l:directories
+    endif
+
+    let l:search = ale#path#SearchDirectories(a:buffer, l:directories)
+    let l:buffer_directories = ale#path#Upwards(expand('#' . a:buffer . ':p:h'))
+    let l:buffer_search = ale#path#SearchDirectories(a:buffer, l:buffer_directories)
+
+    if l:buffer_search is l:buffer_directories
+        return l:search
+    endif
+
+    let l:stop = s:NormalizeSearchDirectory(resolve(l:buffer_search[-1]))
+    let l:normalized = map(copy(l:directories), {_, path -> s:NormalizeSearchDirectory(path)})
+    let l:index = index(l:normalized, l:stop, 0, s:is_windows)
+
+    " The resolved marker can lead to a different directory tree.
+    return l:index < 0 ? [] : l:search[:l:index]
+endfunction
+
 " Convert a filesystem path to a file:// URI
 " relatives paths will not be prefixed with the protocol.
 " For Windows paths, the `:` in C:\ etc. will not be percent-encoded.
