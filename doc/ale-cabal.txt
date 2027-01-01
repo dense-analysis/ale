@@ -1,0 +1,21 @@
+===============================================================================
+ALE Cabal Integration                                       *ale-cabal-options*
+
+
+===============================================================================
+cabal-gild                                               *ale-cabal-cabal-gild*
+
+                                      *ale-options.cabal_cabal_gild_executable*
+                                            *g:ale_cabal_cabal_gild_executable*
+                                            *b:ale_cabal_cabal_gild_executable*
+cabal_cabal_gild_executable
+g:ale_cabal_cabal_gild_executable
+  Type: |String|
+  Default: `'cabal-gild'`
+
+  This variable sets the executable used to format .cabal files. ALE passes
+  the buffer contents on standard input and the file path to `--stdin` so
+  cabal-gild can discover modules relative to the package description.
+
+===============================================================================
+  vim:tw=78:ts=2:sts=2:sw=2:ft=help:norl:

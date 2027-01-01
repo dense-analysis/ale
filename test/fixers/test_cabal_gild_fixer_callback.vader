@@ -1,0 +1,17 @@
+Before:
+  call ale#assert#SetUpFixerTest('cabal', 'cabal-gild')
+
+After:
+  call ale#assert#TearDownFixerTest()
+
+Execute(The fixer should pass the buffer path for module discovery):
+  AssertFixer {
+  \ 'command': ale#Escape('cabal-gild') . ' --stdin %s',
+  \}
+
+Execute(The executable should be configurable per buffer):
+  let b:ale_cabal_cabal_gild_executable = '/custom path/cabal-gild'
+
+  AssertFixer {
+  \ 'command': ale#Escape('/custom path/cabal-gild') . ' --stdin %s',
+  \}
