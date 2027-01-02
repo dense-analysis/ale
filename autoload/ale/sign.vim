@@ -25,29 +25,12 @@ let g:ale_sign_highlight_linenrs = get(g:, 'ale_sign_highlight_linenrs', v:false
 
 let s:supports_sign_groups = has('nvim-0.4.2') || has('patch-8.1.614')
 
-if !hlexists('ALEErrorSign')
-    highlight default link ALEErrorSign error
-endif
-
-if !hlexists('ALEStyleErrorSign')
-    highlight default link ALEStyleErrorSign ALEErrorSign
-endif
-
-if !hlexists('ALEWarningSign')
-    highlight default link ALEWarningSign todo
-endif
-
-if !hlexists('ALEStyleWarningSign')
-    highlight default link ALEStyleWarningSign ALEWarningSign
-endif
-
-if !hlexists('ALEInfoSign')
-    highlight default link ALEInfoSign ALEWarningSign
-endif
-
-if !hlexists('ALESignColumnWithErrors')
-    highlight default link ALESignColumnWithErrors error
-endif
+highlight default link ALEErrorSign error
+highlight default link ALEStyleErrorSign ALEErrorSign
+highlight default link ALEWarningSign todo
+highlight default link ALEStyleWarningSign ALEWarningSign
+highlight default link ALEInfoSign ALEWarningSign
+highlight default link ALESignColumnWithErrors error
 
 function! ale#sign#SetUpDefaultColumnWithoutErrorsHighlight() abort
     let l:verbose = &verbose
@@ -88,25 +71,11 @@ execute 'sign define ALEInfoSign text=' . s:EscapeSignText(g:ale_sign_info)
 sign define ALEDummySign text=\  texthl=SignColumn
 
 if g:ale_sign_highlight_linenrs && (has('nvim-0.3.2') || has('patch-8.2.3874'))
-    if !hlexists('ALEErrorSignLineNr')
-        highlight default link ALEErrorSignLineNr CursorLineNr
-    endif
-
-    if !hlexists('ALEStyleErrorSignLineNr')
-        highlight default link ALEStyleErrorSignLineNr CursorLineNr
-    endif
-
-    if !hlexists('ALEWarningSignLineNr')
-        highlight default link ALEWarningSignLineNr CursorLineNr
-    endif
-
-    if !hlexists('ALEStyleWarningSignLineNr')
-        highlight default link ALEStyleWarningSignLineNr CursorLineNr
-    endif
-
-    if !hlexists('ALEInfoSignLineNr')
-        highlight default link ALEInfoSignLineNr CursorLineNr
-    endif
+    highlight default link ALEErrorSignLineNr CursorLineNr
+    highlight default link ALEStyleErrorSignLineNr CursorLineNr
+    highlight default link ALEWarningSignLineNr CursorLineNr
+    highlight default link ALEStyleWarningSignLineNr CursorLineNr
+    highlight default link ALEInfoSignLineNr CursorLineNr
 
     sign define ALEErrorSign numhl=ALEErrorSignLineNr
     sign define ALEStyleErrorSign numhl=ALEStyleErrorSignLineNr

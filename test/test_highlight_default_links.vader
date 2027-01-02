@@ -51,3 +51,19 @@ Execute(A default highlight link should be removable after ALE has loaded):
   highlight link ALEErrorSign NONE
 
   AssertEqual '', GetHighlightLink('ALEErrorSign')
+
+Execute(Default highlight links should not override existing definitions or links):
+  highlight ALEError gui=bold
+  highlight link ALEWarning Todo
+  highlight link ALEErrorSign NONE
+  highlight link ALEVirtualTextError Todo
+
+  runtime autoload/ale/highlight.vim
+  runtime autoload/ale/sign.vim
+  runtime autoload/ale/virtualtext.vim
+
+  AssertEqual '', GetHighlightLink('ALEError')
+  AssertNotEqual -1, stridx(execute('highlight ALEError'), 'gui=bold')
+  AssertEqual 'Todo', GetHighlightLink('ALEWarning')
+  AssertEqual '', GetHighlightLink('ALEErrorSign')
+  AssertEqual 'Todo', GetHighlightLink('ALEVirtualTextError')
