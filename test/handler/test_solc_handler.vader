@@ -1,10 +1,15 @@
 Before:
   runtime ale_linters/solidity/solc.vim
 
+  call ale#test#SetDirectory('/testplugin/test/handler')
+
 After:
+  call ale#test#RestoreDirectory()
   call ale#linter#Reset()
 
 Execute(Check solc output parsing):
+  call ale#test#SetFilename('path/to/file.sol')
+
   AssertEqual
   \ [
   \   {
@@ -31,4 +36,130 @@ Execute(Check solc output parsing):
   \   '   | ',
   \   '23 |    return OneToN.getSinleSignature(signatures, i);',
   \   '   |           ^----------------------^',
+  \ ])
+
+Execute(The solc handler should not use the locations of notes):
+  call ale#test#SetFilename('contracts/Main.sol')
+
+  AssertEqual
+  \ [
+  \   {
+  \     'lnum': 10,
+  \     'col': 18,
+  \     'text': 'This declaration shadows an existing declaration.',
+  \     'type': 'W',
+  \   },
+  \   {
+  \     'lnum': 7,
+  \     'col': 1,
+  \     'text': 'Derived contract must override function "value". Two or more base classes define function with same name and parameter types.',
+  \     'type': 'E',
+  \   },
+  \ ],
+  \ ale_linters#solidity#solc#Handle(bufnr(''), [
+  \   'Warning: This declaration shadows an existing declaration.',
+  \   '  --> contracts/Main.sol:10:18:',
+  \   '   |',
+  \   '10 |     function add(uint256 total) public {',
+  \   '   |                  ^^^^^^^^^^^^^',
+  \   'Note: The shadowed declaration is here:',
+  \   ' --> contracts/Main.sol:8:5:',
+  \   '  |',
+  \   '8 |     uint256 total;',
+  \   '  |     ^^^^^^^^^^^^^',
+  \   '',
+  \   'Error: Derived contract must override function "value". Two or more base classes define function with same name and parameter types.',
+  \   ' --> contracts/Main.sol:7:1:',
+  \   '  |',
+  \   '7 | contract Main is Base, Other {',
+  \   '  | ^ (Relevant source part starts here and spans across multiple lines).',
+  \   'Note: Definition in "Base": ',
+  \   ' --> contracts/Base.sol:5:5:',
+  \   '  |',
+  \   '5 |     function value() public view virtual returns (uint256) {',
+  \   '  |     ^ (Relevant source part starts here and spans across multiple lines).',
+  \   'Note: Definition in "Other": ',
+  \   ' --> contracts/utils/Other.sol:5:5:',
+  \   '  |',
+  \   '5 |     function value() public view virtual returns (uint256) {',
+  \   '  |     ^ (Relevant source part starts here and spans across multiple lines).',
+  \   '',
+  \ ])
+
+Execute(The solc handler should report problems in imported files for those files):
+  call ale#test#SetFilename('contracts/UsesBroken.sol')
+
+  AssertEqual
+  \ [
+  \   {
+  \     'lnum': 0,
+  \     'col': 0,
+  \     'text': 'Source file does not specify required compiler version! Consider adding "pragma solidity ^0.9.0;"',
+  \     'type': 'W',
+  \     'filename': 'contracts/NoHeader.sol',
+  \   },
+  \   {
+  \     'lnum': 6,
+  \     'col': 16,
+  \     'text': 'Return argument type literal_string "text" is not implicitly convertible to expected type (type of first return variable) uint256.',
+  \     'type': 'E',
+  \     'filename': 'contracts/Broken.sol',
+  \   },
+  \   {
+  \     'lnum': 8,
+  \     'col': 16,
+  \     'text': 'Return argument type int_const 1 is not implicitly convertible to expected type (type of first return variable) bool.',
+  \     'type': 'E',
+  \   },
+  \ ],
+  \ ale_linters#solidity#solc#Handle(bufnr(''), [
+  \   'Warning: Source file does not specify required compiler version! Consider adding "pragma solidity ^0.9.0;"',
+  \   '--> contracts/NoHeader.sol',
+  \   '',
+  \   'Error: Return argument type literal_string "text" is not implicitly convertible to expected type (type of first return variable) uint256.',
+  \   ' --> contracts/Broken.sol:6:16:',
+  \   '  |',
+  \   '6 |         return "text";',
+  \   '  |                ^^^^^^',
+  \   '',
+  \   'Error: Return argument type int_const 1 is not implicitly convertible to expected type (type of first return variable) bool.',
+  \   ' --> contracts/UsesBroken.sol:8:16:',
+  \   '  |',
+  \   '8 |         return 1;',
+  \   '  |                ^',
+  \   '',
+  \ ])
+
+Execute(The solc handler should tell apart files with similar names):
+  call ale#test#SetFilename('../test-files/solc/contracts/UsesBroken.sol')
+
+  AssertEqual
+  \ [
+  \   {
+  \     'lnum': 6,
+  \     'col': 16,
+  \     'text': 'Return argument type literal_string "text" is not implicitly convertible to expected type (type of first return variable) uint256.',
+  \     'type': 'E',
+  \     'filename': ale#path#Simplify(g:dir . '/../test-files/solc/contracts/Broken.sol'),
+  \   },
+  \   {
+  \     'lnum': 8,
+  \     'col': 16,
+  \     'text': 'Return argument type int_const 1 is not implicitly convertible to expected type (type of first return variable) bool.',
+  \     'type': 'E',
+  \   },
+  \ ],
+  \ ale_linters#solidity#solc#Handle(bufnr(''), [
+  \   'Error: Return argument type literal_string "text" is not implicitly convertible to expected type (type of first return variable) uint256.',
+  \   ' --> Broken.sol:6:16:',
+  \   '  |',
+  \   '6 |         return "text";',
+  \   '  |                ^^^^^^',
+  \   '',
+  \   'Error: Return argument type int_const 1 is not implicitly convertible to expected type (type of first return variable) bool.',
+  \   ' --> UsesBroken.sol:8:16:',
+  \   '  |',
+  \   '8 |         return 1;',
+  \   '  |                ^',
+  \   '',
   \ ])
