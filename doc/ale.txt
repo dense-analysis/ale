@@ -3930,6 +3930,8 @@ documented in additional help files.
     dprint................................|ale-mustache-dprint|
   nasm....................................|ale-nasm-options|
     nasm..................................|ale-nasm-nasm|
+  nginx...................................|ale-nginx-options|
+    nginxfmt..............................|ale-nginx-nginxfmt|
   nickel..................................|ale-nickel-options|
     nickel_format.........................|ale-nickel-nickel-format|
   nim.....................................|ale-nim-options|

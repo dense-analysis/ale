@@ -1,0 +1,17 @@
+Before:
+  call ale#assert#SetUpFixerTest('nginx', 'nginxfmt')
+
+After:
+  call ale#assert#TearDownFixerTest()
+
+Execute(nginxfmt should be suggested for nginx buffers):
+  Assert index(ale#fix#registry#GetApplicableFixers('nginx'), 'nginxfmt') >= 0
+
+Execute(nginxfmt should format the buffer via stdin):
+  AssertFixer {'command': ale#Escape('nginxfmt') . ' --pipe'}
+
+Execute(The executable and indentation should be configurable per buffer):
+  let b:ale_nginx_nginxfmt_executable = '/path with spaces/nginxfmt'
+  let b:ale_nginx_nginxfmt_options = '--indent 2'
+
+  AssertFixer {'command': ale#Escape('/path with spaces/nginxfmt') . ' --indent 2 --pipe'}

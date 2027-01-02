@@ -632,6 +632,11 @@ let s:default_registry = {
 \       'suggested_filetypes': ['ada'],
 \       'description': 'Format Ada files with gnatpp.',
 \   },
+\   'nginxfmt': {
+\       'function': 'ale#fixers#nginxfmt#Fix',
+\       'suggested_filetypes': ['nginx'],
+\       'description': 'Format nginx configuration files with nginxfmt.',
+\   },
 \   'nixfmt': {
 \       'function': 'ale#fixers#nixfmt#Fix',
 \       'suggested_filetypes': ['nix'],

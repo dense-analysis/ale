@@ -492,6 +492,8 @@ formatting.
   * [dprint](https://dprint.dev)
 * NASM
   * [nasm](https://www.nasm.us/) :floppy_disk:
+* nginx
+  * [nginxfmt](https://github.com/slomkowski/nginx-config-formatter)
 * Nickel
   * [nickel_format](https://github.com/tweag/nickel#formatting)
 * Nim
