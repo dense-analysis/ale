@@ -20,7 +20,12 @@ function! ale#handlers#elixir#FindMixUmbrellaRoot(buffer) abort
     let l:app_root = ale#handlers#elixir#FindMixProjectRoot(a:buffer)
     let l:umbrella_root = fnamemodify(l:app_root, ':h:h')
 
-    if filereadable(l:umbrella_root . '/mix.exs')
+    if (empty(ale#Var(a:buffer, 'search_stop_directories'))
+    \|| index(
+    \   ale#path#SearchDirectoriesFromResolvedPath(a:buffer, l:app_root),
+    \   ale#path#Simplify(l:umbrella_root),
+    \) >= 0)
+    \&& filereadable(l:umbrella_root . '/mix.exs')
         return l:umbrella_root
     endif
 

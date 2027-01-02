@@ -30,8 +30,8 @@ endfunction
 
 " Find the root of the workspace a crate belongs to, by the same rules as Cargo.
 " The crates in a workspace can then share one rust-analyzer server.
-function! s:FindWorkspaceRoot(crate_root) abort
-    for l:dir in ale#path#Upwards(a:crate_root)
+function! s:FindWorkspaceRoot(buffer, crate_root) abort
+    for l:dir in ale#path#SearchDirectoriesFromResolvedPath(a:buffer, a:crate_root)
         let l:cargo_file = l:dir . '/Cargo.toml'
 
         if !filereadable(l:cargo_file)
@@ -64,7 +64,7 @@ function! ale_linters#rust#analyzer#GetProjectRoot(buffer) abort
     let l:cargo_file = ale#path#FindNearestFile(a:buffer, 'Cargo.toml')
 
     if !empty(l:cargo_file)
-        return s:FindWorkspaceRoot(fnamemodify(l:cargo_file, ':h'))
+        return s:FindWorkspaceRoot(a:buffer, fnamemodify(l:cargo_file, ':h'))
     endif
 
     " Try to find nearest rust-project.json for non-cargo projects

@@ -28,6 +28,19 @@ Execute(should set correct LSP values):
   AssertLSPConfig {}
   AssertLSPProject ale#path#Simplify(g:dir . '/../test-files/elixir/umbrella_project')
 
+Execute(Umbrella detection respects the stop directory):
+  Save b:ale_search_stop_directories
+
+  call ale#test#SetFilename('../test-files/elixir/umbrella_project/apps/app1/lib/app.ex')
+  let b:ale_search_stop_directories = [ale#test#GetFilename('../test-files/elixir/umbrella_project/apps/app1')]
+  AssertLSPProject ale#test#GetFilename('../test-files/elixir/umbrella_project/apps/app1')
+
+  let b:ale_search_stop_directories = [ale#test#GetFilename('../test-files/elixir/umbrella_project')]
+  AssertLSPProject ale#test#GetFilename('../test-files/elixir/umbrella_project')
+
+  let b:ale_search_stop_directories = [ale#test#GetFilename('../test-files/elixir/mix_project')]
+  AssertLSPProject ale#test#GetFilename('../test-files/elixir/umbrella_project')
+
 Execute(should accept configuration settings):
   AssertLSPConfig {}
   let b:ale_elixir_elixir_ls_config = {'elixirLS': {'dialyzerEnabled': v:false}}

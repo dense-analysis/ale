@@ -28,9 +28,9 @@ function! ale_linters#vim#vimls#GetProjectRoot(buffer) abort
     \   '.git',
     \]
 
-    let l:path_upwards = ale#path#Upwards(fnamemodify(bufname(a:buffer), ':p:h'))
+    let l:directories = ale#path#Upwards(fnamemodify(bufname(a:buffer), ':p:h'))
 
-    for l:path in l:path_upwards
+    for l:path in ale#path#SearchDirectories(a:buffer, l:directories)
         for l:candidate in l:trigger_dir_candidates
             let l:trigger_dir = ale#path#Simplify(
             \   l:path . '/' . l:candidate,

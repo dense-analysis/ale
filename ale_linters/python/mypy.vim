@@ -34,7 +34,7 @@ function! ale_linters#python#mypy#GetCwd(buffer) abort
     " If we find a directory with "mypy.ini" in it use that,
     " else try and find the "python project" root, or failing
     " that, run from the same folder as the current file
-    for l:path in ale#path#Upwards(expand('#' . a:buffer . ':p:h'))
+    for l:path in ale#path#SearchDirectories(a:buffer)
         if filereadable(l:path . '/mypy.ini')
             return l:path
         endif

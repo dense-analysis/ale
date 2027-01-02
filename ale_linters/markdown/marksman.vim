@@ -15,14 +15,13 @@ function! ale_linters#markdown#marksman#GetProjectRoot(buffer) abort
         return fnamemodify(l:marksman_toml, ':h')
     endif
 
-    " Find nearest .git/ directory
-    let l:project_root = finddir('.git/..', expand('#' . a:buffer . '...').';')
+    " Search for .git itself so Windows cannot normalize away the marker.
+    let l:path = expand('#' . a:buffer . '...') . ';'
+    let l:git_dir = ale#path#FindNearestDirectory(a:buffer, '.git', l:path)
+    let l:root = ale#path#Dirname(l:git_dir)
 
-    if !empty(l:project_root)
-        return l:project_root
-    endif
-
-    return ''
+    " Keep the root absolute when the marker is in the working directory.
+    return l:root is# '.' ? fnamemodify(l:root, ':p:h') : l:root
 endfunction
 
 call ale#linter#Define('markdown', {

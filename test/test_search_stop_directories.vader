@@ -1,0 +1,135 @@
+Before:
+  Save g:ale_search_stop_directories, b:ale_search_stop_directories
+  Save g:ale_markdown_marksman_executable
+  Save g:ale_vim_vimls_executable, g:ale_vim_vimls_use_global, g:ale_vim_vimls_config
+  call ale#test#SetDirectory('/testplugin/test')
+  let g:search_fixture = ale#path#Simplify(resolve(tempname()))
+  call mkdir(g:search_fixture . '/home/project/src', 'p')
+  call mkdir(g:search_fixture . '/outer-dir')
+  call mkdir(g:search_fixture . '/home/at-limit')
+  call writefile([], g:search_fixture . '/outer.ini')
+  call writefile([], g:search_fixture . '/home/at-limit.ini')
+  call writefile([], g:search_fixture . '/home/Pipfile.lock')
+  call writefile([], g:search_fixture . '/home/poetry.lock')
+  call writefile([], g:search_fixture . '/home/uv.lock')
+  call ale#test#SetFilename(g:search_fixture . '/home/project/src/file.vim')
+  let g:ale_search_stop_directories = []
+
+After:
+  Restore
+  call ale#linter#Reset()
+  call ale#test#RestoreDirectory()
+  call delete(g:search_fixture, 'rf')
+  unlet! g:search_fixture g:search_stop
+
+Execute(An empty stop list leaves upward searches unrestricted):
+  AssertEqual ale#path#Simplify(g:search_fixture . '/outer.ini'), ale#path#FindNearestFile(bufnr('%'), 'outer.ini')
+  AssertEqual ale#path#Simplify(g:search_fixture . '/outer-dir/'), ale#path#FindNearestDirectory(bufnr('%'), 'outer-dir')
+
+Execute(File searches include the stop directory and end there):
+  let g:ale_search_stop_directories = [g:search_fixture . '/home/']
+
+  AssertEqual '', ale#path#FindNearestFile(bufnr('%'), 'outer.ini')
+  AssertEqual ale#path#Simplify(g:search_fixture . '/home/at-limit.ini'), ale#path#FindNearestFile(bufnr('%'), 'at-limit.ini')
+
+Execute(Directory searches include the stop directory and end there):
+  let g:ale_search_stop_directories = [g:search_fixture . '/home']
+
+  AssertEqual '', ale#path#FindNearestDirectory(bufnr('%'), 'outer-dir')
+  AssertEqual ale#path#Simplify(g:search_fixture . '/home/at-limit/'), ale#path#FindNearestDirectory(bufnr('%'), 'at-limit')
+
+Execute(Mixed searches observe the nearest configured ancestor):
+  let g:ale_search_stop_directories = [
+  \ g:search_fixture,
+  \ g:search_fixture . '/home/project',
+  \ g:search_fixture . '/home',
+  \ ]
+
+  AssertEqual '', ale#path#FindNearestFileOrDirectory(bufnr('%'), 'at-limit.ini')
+  AssertEqual '', ale#path#FindNearestFileOrDirectory(bufnr('%'), 'at-limit')
+
+Execute(A buffer stop list overrides the global list):
+  let g:ale_search_stop_directories = [g:search_fixture . '/home']
+  let b:ale_search_stop_directories = [g:search_fixture . '/home/project']
+
+  AssertEqual '', ale#path#FindNearestFile(bufnr('%'), 'at-limit.ini')
+
+  let b:ale_search_stop_directories = []
+
+  AssertEqual ale#path#Simplify(g:search_fixture . '/outer.ini'), ale#path#FindNearestFile(bufnr('%'), 'outer.ini')
+
+Execute(Sibling paths are not stop directories):
+  let g:ale_search_stop_directories = [g:search_fixture . '/hom']
+
+  AssertEqual ale#path#Simplify(g:search_fixture . '/outer.ini'), ale#path#FindNearestFile(bufnr('%'), 'outer.ini')
+
+Execute(Stop directories are literal paths):
+  let g:search_stop = g:search_fixture . '/parent, with; punctuation'
+  call mkdir(g:search_stop . '/child', 'p')
+  call writefile([], g:search_stop . '/inside.ini')
+  call ale#test#SetFilename(g:search_stop . '/child/file.vim')
+  let g:ale_search_stop_directories = [g:search_stop]
+
+  AssertEqual ale#path#Simplify(g:search_stop . '/inside.ini'), ale#path#FindNearestFile(bufnr('%'), 'inside.ini')
+  AssertEqual '', ale#path#FindNearestFile(bufnr('%'), 'outer.ini')
+
+Execute(Python lock file detection stops at the configured directory):
+  let g:ale_search_stop_directories = [g:search_fixture . '/home/project']
+
+  Assert !ale#python#PipenvPresent(bufnr('%'))
+  Assert !ale#python#PoetryPresent(bufnr('%'))
+  Assert !ale#python#UvPresent(bufnr('%'))
+
+Execute(Marksman stops before an outer Git root):
+  call mkdir(g:search_fixture . '/.git')
+  let g:ale_search_stop_directories = [g:search_fixture . '/home']
+
+  runtime ale_linters/markdown/marksman.vim
+
+  AssertEqual '', ale_linters#markdown#marksman#GetProjectRoot(bufnr('%'))
+
+Execute(Marksman finds a Git directory at the stop):
+  call writefile([], g:search_fixture . '/.marksman.toml')
+  call writefile([], g:search_fixture . '/home/project/.git')
+  call mkdir(g:search_fixture . '/home/.git')
+  let g:ale_search_stop_directories = [g:search_fixture . '/home']
+
+  runtime ale_linters/markdown/marksman.vim
+
+  " Vim can omit the drive letter for a directory on the current drive.
+  AssertEqual ale#path#Simplify(g:search_fixture . '/home/'),
+  \ ale#path#Simplify(fnamemodify(
+  \   ale_linters#markdown#marksman#GetProjectRoot(bufnr('%')), ':p'))
+
+Execute(Marksman prefers .marksman.toml over a closer Git directory):
+  call writefile([], g:search_fixture . '/home/.marksman.toml')
+  call mkdir(g:search_fixture . '/home/project/.git')
+  let g:ale_search_stop_directories = [g:search_fixture . '/home']
+
+  runtime ale_linters/markdown/marksman.vim
+
+  AssertEqual ale#path#Simplify(g:search_fixture . '/home'),
+  \ ale#path#Simplify(ale_linters#markdown#marksman#GetProjectRoot(bufnr('%')))
+
+Execute(Marksman preserves unbounded Git roots relative to the working directory):
+  call mkdir(g:search_fixture . '/home/.git')
+  runtime ale_linters/markdown/marksman.vim
+
+  execute 'cd ' . fnameescape(g:search_fixture)
+  AssertEqual 'home', ale_linters#markdown#marksman#GetProjectRoot(bufnr('%'))
+
+  execute 'cd ' . fnameescape(g:search_fixture . '/home')
+  AssertEqual ale#path#Simplify(g:search_fixture . '/home'),
+  \ ale#path#Simplify(ale_linters#markdown#marksman#GetProjectRoot(bufnr('%')))
+
+Execute(Vim language server lookup falls back when it cannot search above the stop):
+  call mkdir(g:search_fixture . '/node_modules/.bin', 'p')
+  call writefile([], g:search_fixture . '/node_modules/.bin/vim-language-server')
+  call mkdir(g:search_fixture . '/autoload')
+  let g:ale_search_stop_directories = [g:search_fixture . '/home']
+
+  runtime ale_linters/vim/vimls.vim
+
+  AssertEqual 'vim-language-server', ale#path#FindExecutable(
+  \ bufnr('%'), 'vim_vimls', ['node_modules/.bin/vim-language-server'])
+  AssertEqual '', ale_linters#vim#vimls#GetProjectRoot(bufnr('%'))

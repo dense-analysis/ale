@@ -12,7 +12,7 @@ function! ale_linters#vim#ale_custom_linting_rules#GetExecutable(buffer) abort
     endfor
 
     return !empty(l:dir_list)
-    \   ? findfile('test/script/custom-linting-rules', join(l:dir_list, ','))
+    \   ? ale#path#FindFileInDirectories('test/script/custom-linting-rules', l:dir_list)
     \   : ''
 endfunction
 
