@@ -28,18 +28,18 @@ formatting.
   * [gcc](https://gcc.gnu.org)
   * [gnatpp](https://docs.adacore.com/gnat_ugn-docs/html/gnat_ugn/gnat_ugn/gnat_utility_programs.html#the-gnat-pretty-printer-gnatpp) :floppy_disk:
 * Ansible
-  * [ansible-language-server](https://github.com/ansible/ansible-language-server/)
+  * [ansible-language-server](https://github.com/ansible/ansible-language-server/) :speech_balloon:
   * [ansible-lint](https://github.com/willthames/ansible-lint) :floppy_disk:
 * API Blueprint
   * [drafter](https://github.com/apiaryio/drafter)
 * APKBUILD
-  * [apkbuild-fixer](https://gitlab.alpinelinux.org/Leo/atools) :speech_balloon:
-  * [apkbuild-lint](https://gitlab.alpinelinux.org/Leo/atools) :speech_balloon:
-  * [secfixes-check](https://gitlab.alpinelinux.org/Leo/atools) :speech_balloon:
+  * [apkbuild-fixer](https://gitlab.alpinelinux.org/Leo/atools)
+  * [apkbuild-lint](https://gitlab.alpinelinux.org/Leo/atools)
+  * [secfixes-check](https://gitlab.alpinelinux.org/Leo/atools)
 * AsciiDoc
   * [alex](https://github.com/get-alex/alex)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
-  * [languagetool](https://languagetool.org/) :floppy_disk: :speech_balloon:
+  * [languagetool](https://languagetool.org/) :floppy_disk:
   * [proselint](http://proselint.com/)
   * [redpen](http://redpen.cc/)
   * [textlint](https://textlint.github.io/)
@@ -61,18 +61,18 @@ formatting.
 * Bash
   * [bashate](https://github.com/openstack/bashate)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
-  * [language-server](https://github.com/mads-hartmann/bash-language-server)
+  * [language-server](https://github.com/mads-hartmann/bash-language-server) :speech_balloon:
   * shell [-n flag](https://www.gnu.org/software/bash/manual/bash.html#index-set)
   * [shellcheck](https://www.shellcheck.net/)
   * [shfmt](https://github.com/mvdan/sh)
 * Bats
   * [shellcheck](https://www.shellcheck.net/)
 * Bazel
-  * [buildifier](https://github.com/bazelbuild/buildtools) :speech_balloon:
+  * [buildifier](https://github.com/bazelbuild/buildtools)
 * BibTeX
   * [bibclean](http://ftp.math.utah.edu/pub/bibclean/)
 * Bicep
-  * [bicep](https://github.com/Azure/bicep) :floppy_disk: :speech_balloon:
+  * [bicep](https://github.com/Azure/bicep) :floppy_disk:
 * Bindzone
   * [checkzone](https://bind9.readthedocs.io/en/stable/manpages.html#named-checkzone-zone-file-validation-tool)
 * BitBake
@@ -147,7 +147,7 @@ formatting.
   * [ameba](https://github.com/crystal-ameba/ameba) :floppy_disk:
   * [crystal](https://crystal-lang.org/) :floppy_disk:
 * CSS
-  * [VSCode CSS language server](https://github.com/hrsh7th/vscode-langservers-extracted)
+  * [VSCode CSS language server](https://github.com/hrsh7th/vscode-langservers-extracted) :speech_balloon:
   * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
   * [css-beautify](https://github.com/beautify-web/js-beautify)
@@ -169,17 +169,17 @@ formatting.
   * [cython](http://cython.org/)
 * D
   * [dfmt](https://github.com/dlang-community/dfmt)
-  * [dls](https://github.com/d-language-server/dls)
+  * [dls](https://github.com/d-language-server/dls) :speech_balloon:
   * [dmd](https://dlang.org/dmd-linux.html)
   * [uncrustify](https://github.com/uncrustify/uncrustify)
 * Dafny
   * [dafny](https://rise4fun.com/Dafny) :floppy_disk:
 * Dart
-  * [analysis_server](https://github.com/dart-lang/sdk/tree/master/pkg/analysis_server)
+  * [analysis_server](https://github.com/dart-lang/sdk/tree/master/pkg/analysis_server) :speech_balloon:
   * [dart-analyze](https://github.com/dart-lang/sdk/tree/master/pkg/analyzer_cli) :floppy_disk:
   * [dart-format](https://github.com/dart-lang/sdk/tree/master/utils/dartfmt)
   * [dartfmt](https://github.com/dart-lang/sdk/tree/master/utils/dartfmt)
-  * [language_server](https://github.com/natebosch/dart_language_server)
+  * [language_server](https://github.com/natebosch/dart_language_server) :speech_balloon:
 * Debian Changelog (filetype debchangelog)
   * [debian-lsp](https://github.com/jelmer/debian-lsp) :speech_balloon:
 * Debian Control (filetype debcontrol)
@@ -214,7 +214,7 @@ formatting.
   * [mix](https://hexdocs.pm/mix/Mix.html) :warning: :floppy_disk:
 * Elm
   * [elm-format](https://github.com/avh4/elm-format)
-  * [elm-ls](https://github.com/elm-tooling/elm-language-server)
+  * [elm-ls](https://github.com/elm-tooling/elm-language-server) :speech_balloon:
   * [elm-make](https://github.com/elm/compiler)
 * Erb
   * [erb](https://apidock.com/ruby/ERB)
@@ -228,7 +228,7 @@ formatting.
   * [SyntaxErl](https://github.com/ten0s/syntaxerl)
   * [dialyzer](http://erlang.org/doc/man/dialyzer.html) :floppy_disk:
   * [elvis](https://github.com/inaka/elvis) :floppy_disk:
-  * [erlang-mode](https://www.erlang.org/doc/apps/tools/erlang_mode_chapter.html) (The Erlang mode for Emacs) :speech_balloon:
+  * [erlang-mode](https://www.erlang.org/doc/apps/tools/erlang_mode_chapter.html) (The Erlang mode for Emacs)
   * [erlang_ls](https://github.com/erlang-ls/erlang_ls) :speech_balloon:
   * [erlc](http://erlang.org/doc/man/erlc.html)
   * [erlfmt](https://github.com/WhatsApp/erlfmt)
@@ -244,17 +244,17 @@ formatting.
 * FusionScript
   * [fusion-lint](https://github.com/RyanSquared/fusionscript)
 * Generic
-  * [ast-grep](https://ast-grep.github.io/)
+  * [ast-grep](https://ast-grep.github.io/) :speech_balloon:
 * Git Commit Messages
   * [gitlint](https://github.com/jorisroovers/gitlint)
 * Gleam
-  * [gleam_format](https://github.com/gleam-lang/gleam) :speech_balloon:
+  * [gleam_format](https://github.com/gleam-lang/gleam)
   * [gleamlsp](https://github.com/gleam-lang/gleam) :speech_balloon:
 * GLSL
   * [glslang](https://github.com/KhronosGroup/glslang)
   * [glslls](https://github.com/svenstaro/glsl-language-server) :speech_balloon:
 * Go
-  * [bingo](https://github.com/saibing/bingo) :warning:
+  * [bingo](https://github.com/saibing/bingo) :warning: :speech_balloon:
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell) :warning:
   * [dprint](https://dprint.dev)
   * [go build](https://golang.org/cmd/go/) :warning: :floppy_disk:
@@ -262,15 +262,15 @@ formatting.
   * [go vet](https://golang.org/cmd/vet/) :floppy_disk:
   * [gofmt](https://golang.org/cmd/gofmt/)
   * [gofumpt](https://github.com/mvdan/gofumpt)
-  * [goimports](https://godoc.org/golang.org/x/tools/cmd/goimports) :warning: :speech_balloon:
+  * [goimports](https://godoc.org/golang.org/x/tools/cmd/goimports) :warning:
   * [golangci-lint](https://github.com/golangci/golangci-lint) :warning: :floppy_disk:
-  * [golangserver](https://github.com/sourcegraph/go-langserver) :warning:
+  * [golangserver](https://github.com/sourcegraph/go-langserver) :warning: :speech_balloon:
   * [golines](https://github.com/segmentio/golines)
   * [gopls](https://github.com/golang/tools/blob/master/gopls/README.md) :speech_balloon:
-  * [gosimple](https://staticcheck.io/changes/2019.2/#deprecated) :warning: :floppy_disk: :speech_balloon:
-  * [gotype](https://godoc.org/golang.org/x/tools/cmd/gotype) :warning: :floppy_disk: :speech_balloon:
+  * [gosimple](https://staticcheck.io/changes/2019.2/#deprecated) :warning: :floppy_disk:
+  * [gotype](https://godoc.org/golang.org/x/tools/cmd/gotype) :warning: :floppy_disk:
   * [revive](https://github.com/mgechev/revive) :warning: :floppy_disk:
-  * [staticcheck](https://github.com/dominikh/go-tools/tree/master/cmd/staticcheck) :warning: :floppy_disk: :speech_balloon:
+  * [staticcheck](https://github.com/dominikh/go-tools/tree/master/cmd/staticcheck) :warning: :floppy_disk:
 * Go HTML Templates
   * [djlint](https://djlint.com/)
 * GraphQL
@@ -283,7 +283,7 @@ formatting.
 * Groovy
   * [npm-groovy-lint](https://github.com/nvuillam/npm-groovy-lint)
 * Hack
-  * [hack](http://hacklang.org/)
+  * [hack](http://hacklang.org/) :speech_balloon:
   * [hackfmt](https://github.com/facebook/hhvm/tree/master/hphp/hack/hackfmt)
   * [hhast](https://github.com/hhvm/hhast) :warning: (see `:help ale-integration-hack`) :speech_balloon:
 * Haml
@@ -293,19 +293,19 @@ formatting.
   * [djlint](https://djlint.com/)
   * [ember-template-lint](https://github.com/rwjblue/ember-template-lint)
 * Haskell
-  * [brittany](https://github.com/lspitzner/brittany) :speech_balloon:
+  * [brittany](https://github.com/lspitzner/brittany)
   * [cabal-ghc](https://www.haskell.org/cabal/)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
   * [floskell](https://github.com/ennocramer/floskell)
   * [fourmolu](https://github.com/fourmolu/fourmolu)
   * [ghc](https://www.haskell.org/ghc/)
   * [ghc-mod](https://github.com/DanielG/ghc-mod)
-  * [hdevtools](https://hackage.haskell.org/package/hdevtools) :speech_balloon:
+  * [hdevtools](https://hackage.haskell.org/package/hdevtools)
   * [hfmt](https://github.com/danstiner/hfmt)
-  * [hie](https://github.com/haskell/haskell-ide-engine)
+  * [hie](https://github.com/haskell/haskell-ide-engine) :speech_balloon:
   * [hindent](https://hackage.haskell.org/package/hindent)
   * [hlint](https://hackage.haskell.org/package/hlint)
-  * [hls](https://github.com/haskell/haskell-language-server)
+  * [hls](https://github.com/haskell/haskell-language-server) :speech_balloon:
   * [ormolu](https://github.com/tweag/ormolu)
   * [stack-build](https://haskellstack.org/) :floppy_disk:
   * [stack-ghc](https://haskellstack.org/)
@@ -314,9 +314,9 @@ formatting.
   * [packer-fmt](https://github.com/hashicorp/packer)
   * [terraform-fmt](https://github.com/hashicorp/terraform)
 * HTML
-  * [VSCode HTML language server](https://github.com/hrsh7th/vscode-langservers-extracted)
+  * [VSCode HTML language server](https://github.com/hrsh7th/vscode-langservers-extracted) :speech_balloon:
   * [alex](https://github.com/get-alex/alex)
-  * [angular](https://www.npmjs.com/package/@angular/language-server)
+  * [angular](https://www.npmjs.com/package/@angular/language-server) :speech_balloon:
   * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
   * [djlint](https://www.djlint.com/)
@@ -342,7 +342,7 @@ formatting.
 * Idris
   * [idris](http://www.idris-lang.org/)
 * Ink
-  * [ink-language-server](https://github.com/ephread/ink-language-server)
+  * [ink-language-server](https://github.com/ephread/ink-language-server) :speech_balloon:
 * Inko
   * [inko](https://inko-lang.org/) :floppy_disk:
 * ISPC
@@ -360,12 +360,12 @@ formatting.
   * [javalsp](https://github.com/georgewfraser/vscode-javac) :speech_balloon:
   * [uncrustify](https://github.com/uncrustify/uncrustify)
 * JavaScript
-  * [biome](https://biomejs.dev/)
+  * [biome](https://biomejs.dev/) :speech_balloon:
   * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [bun_lint](https://bun.sh/docs/cli/lint)
   * [clang-format](https://clang.llvm.org/docs/ClangFormat.html)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
-  * [deno](https://deno.land/)
+  * [deno](https://deno.land/) :speech_balloon:
   * [dprint](https://dprint.dev/)
   * [eslint](http://eslint.org/)
   * [fecs](http://fecs.baidu.com/)
@@ -373,7 +373,7 @@ formatting.
   * [jscs](https://jscs-dev.github.io/)
   * [jshint](http://jshint.com/)
   * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
-  * [oxlint](https://oxc.rs/docs/guide/usage/linter.html)
+  * [oxlint](https://oxc.rs/docs/guide/usage/linter.html) :speech_balloon:
   * [prettier](https://github.com/prettier/prettier)
   * [prettier-eslint](https://github.com/prettier/prettier-eslint-cli)
   * [prettier-standard](https://github.com/sheerun/prettier-standard)
@@ -385,8 +385,8 @@ formatting.
   * [dprint](https://dprint.dev)
   * [j2lint](https://github.com/aristanetworks/j2lint/)
 * JSON
-  * [VSCode JSON language server](https://github.com/hrsh7th/vscode-langservers-extracted)
-  * [biome](https://biomejs.dev/)
+  * [VSCode JSON language server](https://github.com/hrsh7th/vscode-langservers-extracted) :speech_balloon:
+  * [biome](https://biomejs.dev/) :speech_balloon:
   * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [bun_lint](https://bun.sh/docs/cli/lint)
   * [clang-format](https://clang.llvm.org/docs/ClangFormat.html)
@@ -404,21 +404,21 @@ formatting.
   * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [eslint](http://eslint.org/) :warning:
 * JSONC
-  * [biome](https://biomejs.dev/)
+  * [biome](https://biomejs.dev/) :speech_balloon:
   * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [bun_lint](https://bun.sh/docs/cli/lint)
   * [eslint](http://eslint.org/) :warning:
 * Jsonnet
-  * [jsonnet-lint](https://jsonnet.org/learning/tools.html) :speech_balloon:
-  * [jsonnetfmt](https://jsonnet.org/learning/tools.html) :speech_balloon:
+  * [jsonnet-lint](https://jsonnet.org/learning/tools.html)
+  * [jsonnetfmt](https://jsonnet.org/learning/tools.html)
 * Julia
   * [fatou](https://github.com/jolars/fatou) :speech_balloon:
-  * [languageserver](https://github.com/JuliaEditorSupport/LanguageServer.jl)
+  * [languageserver](https://github.com/JuliaEditorSupport/LanguageServer.jl) :speech_balloon:
 * Kotlin
-  * [kotlin-lsp](https://github.com/Kotlin/kotlin-lsp)
+  * [kotlin-lsp](https://github.com/Kotlin/kotlin-lsp) :speech_balloon:
   * [kotlinc](https://kotlinlang.org) :floppy_disk:
   * [ktlint](https://ktlint.github.io)
-  * [languageserver](https://github.com/fwcd/KotlinLanguageServer) see `:help ale-integration-kotlin` for configuration instructions
+  * [languageserver](https://github.com/fwcd/KotlinLanguageServer) see `:help ale-integration-kotlin` for configuration instructions :speech_balloon:
 * LaTeX
   * [alex](https://github.com/get-alex/alex)
   * [chktex](http://www.nongnu.org/chktex/)
@@ -432,7 +432,7 @@ formatting.
   * [vale](https://github.com/ValeLint/vale)
   * [write-good](https://github.com/btford/write-good)
 * Lean 4
-  * [lake](https://github.com/leanprover/lean4)
+  * [lake](https://github.com/leanprover/lean4) :speech_balloon:
 * Less
   * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [dprint](https://dprint.dev)
@@ -455,7 +455,7 @@ formatting.
   * [stylua](https://github.com/johnnymorganz/stylua)
 * Mail
   * [alex](https://github.com/get-alex/alex)
-  * [languagetool](https://languagetool.org/) :floppy_disk: :speech_balloon:
+  * [languagetool](https://languagetool.org/) :floppy_disk:
   * [proselint](http://proselint.com/)
   * [vale](https://github.com/ValeLint/vale)
 * Make
@@ -467,7 +467,7 @@ formatting.
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
   * [dprint](https://dprint.dev)
   * [harper](https://github.com/elijah-potter/harper) :speech_balloon:
-  * [languagetool](https://languagetool.org/) :floppy_disk: :speech_balloon:
+  * [languagetool](https://languagetool.org/) :floppy_disk:
   * [lintlang](https://github.com/hermes-labs-ai/lintlang)
   * [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli) :floppy_disk:
   * [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) :floppy_disk:
@@ -485,7 +485,7 @@ formatting.
   * [vale](https://github.com/ValeLint/vale)
   * [write-good](https://github.com/btford/write-good)
 * MATLAB
-  * [mlint](https://www.mathworks.com/help/matlab/ref/mlint.html) :speech_balloon:
+  * [mlint](https://www.mathworks.com/help/matlab/ref/mlint.html)
 * Mercury
   * [mmc](http://mercurylang.org) :floppy_disk:
 * Mustache
@@ -540,12 +540,12 @@ formatting.
   * [yamllint](https://yamllint.readthedocs.io/)
 * OpenSCAD
   * [SCA2D](https://gitlab.com/bath_open_instrumentation_group/sca2d) :floppy_disk:
-  * [openscad-lsp](https://github.com/Leathong/openscad-LSP)
+  * [openscad-lsp](https://github.com/Leathong/openscad-LSP) :speech_balloon:
   * [scadformat](https://github.com/hugheaves/scadformat)
 * Packer (HCL)
   * [packer-fmt-fixer](https://github.com/hashicorp/packer)
 * Pascal
-  * [ptop](https://www.freepascal.org/tools/ptop.var) :speech_balloon:
+  * [ptop](https://www.freepascal.org/tools/ptop.var)
 * Pawn
   * [uncrustify](https://github.com/uncrustify/uncrustify)
 * Perl
@@ -561,7 +561,7 @@ formatting.
   * [dprint](https://dprint.dev)
   * [intelephense](https://github.com/bmewburn/intelephense-docs) :speech_balloon:
   * [langserver](https://github.com/felixfbecker/php-language-server) :speech_balloon:
-  * [phan](https://github.com/phan/phan) see `:help ale-php-phan` to instructions :speech_balloon:
+  * [phan](https://github.com/phan/phan) see `:help ale-php-phan` to instructions
   * [php -l](https://secure.php.net/)
   * [php-cs-fixer](https://cs.symfony.com)
   * [phpactor](https://github.com/phpactor/phpactor) :speech_balloon:
@@ -570,7 +570,7 @@ formatting.
   * [phpmd](https://phpmd.org)
   * [phpstan](https://github.com/phpstan/phpstan)
   * [pint](https://github.com/laravel/pint) :beer:
-  * [psalm](https://getpsalm.org) :floppy_disk:
+  * [psalm](https://getpsalm.org) :floppy_disk: :speech_balloon:
   * [tlint](https://github.com/tightenco/tlint)
 * PO
   * [alex](https://github.com/get-alex/alex)
@@ -598,7 +598,7 @@ formatting.
 * Pug
   * [pug-lint](https://github.com/pugjs/pug-lint)
 * Puppet
-  * [languageserver](https://github.com/lingua-pupuli/puppet-editor-services)
+  * [languageserver](https://github.com/lingua-pupuli/puppet-editor-services) :speech_balloon:
   * [puppet](https://puppet.com)
   * [puppet-lint](https://puppet-lint.com)
 * PureScript
@@ -626,7 +626,7 @@ formatting.
   * [pylama](https://github.com/klen/pylama) :floppy_disk:
   * [pylint](https://www.pylint.org/) :floppy_disk:
   * [pylsp](https://github.com/python-lsp/python-lsp-server) :warning: :speech_balloon:
-  * [pyre](https://github.com/facebook/pyre-check) :warning:
+  * [pyre](https://github.com/facebook/pyre-check) :warning: :speech_balloon:
   * [pyrefly](https://github.com/facebook/pyrefly) :warning: :speech_balloon:
   * [pyright](https://github.com/microsoft/pyright) :speech_balloon:
   * [refurb](https://github.com/dosisod/refurb) :floppy_disk:
@@ -639,9 +639,9 @@ formatting.
   * [yapf](https://github.com/google/yapf)
 * QML
   * [qmlfmt](https://github.com/jesperhh/qmlfmt)
-  * [qmllint](https://github.com/qt/qtdeclarative/tree/5.11/tools/qmllint) :speech_balloon:
+  * [qmllint](https://github.com/qt/qtdeclarative/tree/5.11/tools/qmllint)
 * R
-  * [languageserver](https://github.com/REditorSupport/languageserver)
+  * [languageserver](https://github.com/REditorSupport/languageserver) :speech_balloon:
   * [lintr](https://github.com/jimhester/lintr)
   * [styler](https://github.com/r-lib/styler)
 * Racket
@@ -678,9 +678,9 @@ formatting.
 * Roc
   * [roc_annotate](https://github.com/roc-lang/roc)
   * [roc_format](https://github.com/roc-lang/roc)
-  * [roc_language_server](https://github.com/roc-lang/roc)
+  * [roc_language_server](https://github.com/roc-lang/roc) :speech_balloon:
 * RPM spec
-  * [rpmlint](https://github.com/rpm-software-management/rpmlint) :warning: (see `:help ale-integration-spec`) :speech_balloon:
+  * [rpmlint](https://github.com/rpm-software-management/rpmlint) :warning: (see `:help ale-integration-spec`)
 * Ruby
   * [brakeman](http://brakemanscanner.org/) :floppy_disk:
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
@@ -699,10 +699,10 @@ formatting.
   * [steep](https://github.com/soutaro/steep)
   * [syntax_tree](https://github.com/ruby-syntax-tree/syntax_tree)
 * Rust
-  * [cargo](https://github.com/rust-lang/cargo) :floppy_disk: (see `:help ale-integration-rust` for configuration instructions) :speech_balloon:
+  * [cargo](https://github.com/rust-lang/cargo) :floppy_disk: (see `:help ale-integration-rust` for configuration instructions)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
-  * [rls](https://github.com/rust-lang-nursery/rls) :warning:
-  * [rust-analyzer](https://github.com/rust-analyzer/rust-analyzer) :warning:
+  * [rls](https://github.com/rust-lang-nursery/rls) :warning: :speech_balloon:
+  * [rust-analyzer](https://github.com/rust-analyzer/rust-analyzer) :warning: :speech_balloon:
   * [rustc](https://www.rust-lang.org/) :warning:
   * [rustfmt](https://github.com/rust-lang-nursery/rustfmt)
 * Salt
@@ -713,9 +713,9 @@ formatting.
   * [stylelint](https://github.com/stylelint/stylelint)
 * Scala
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
-  * [fsc](https://www.scala-lang.org/old/sites/default/files/linuxsoft_archives/docu/files/tools/fsc.html) :speech_balloon:
+  * [fsc](https://www.scala-lang.org/old/sites/default/files/linuxsoft_archives/docu/files/tools/fsc.html)
   * [metals](https://scalameta.org/metals/) :speech_balloon:
-  * [sbtserver](https://www.scala-sbt.org/1.x/docs/sbt-server.html)
+  * [sbtserver](https://www.scala-sbt.org/1.x/docs/sbt-server.html) :speech_balloon:
   * [scalac](http://scala-lang.org)
   * [scalafmt](https://scalameta.org/scalafmt/)
   * [scalastyle](http://www.scalastyle.org)
@@ -780,7 +780,7 @@ formatting.
 * Text
   * [alex](https://github.com/get-alex/alex) :warning:
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
-  * [languagetool](https://languagetool.org/) :floppy_disk: :speech_balloon:
+  * [languagetool](https://languagetool.org/) :floppy_disk:
   * [proselint](http://proselint.com/) :warning:
   * [redpen](http://redpen.cc/) :warning:
   * [textlint](https://textlint.github.io/) :warning:
@@ -792,20 +792,20 @@ formatting.
 * TOML
   * [dprint](https://dprint.dev)
   * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
-  * [tombi](https://tombi-toml.github.io/tombi/)
+  * [tombi](https://tombi-toml.github.io/tombi/) :speech_balloon:
 * Twig
   * [dprint](https://dprint.dev)
 * TypeScript
-  * [biome](https://biomejs.dev/)
+  * [biome](https://biomejs.dev/) :speech_balloon:
   * [bun_fmt](https://bun.sh/docs/cli/fmt)
   * [bun_lint](https://bun.sh/docs/cli/lint)
   * [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell)
-  * [deno](https://deno.land/)
+  * [deno](https://deno.land/) :speech_balloon:
   * [dprint](https://dprint.dev/)
   * [eslint](http://eslint.org/)
   * [fecs](http://fecs.baidu.com/)
   * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
-  * [oxlint](https://oxc.rs/docs/guide/usage/linter.html)
+  * [oxlint](https://oxc.rs/docs/guide/usage/linter.html) :speech_balloon:
   * [prettier](https://github.com/prettier/prettier)
   * [standard](http://standardjs.com/)
   * [tslint](https://github.com/palantir/tslint)
@@ -822,18 +822,18 @@ formatting.
 * Vento
   * [dprint](https://dprint.dev)
 * Verilog
-  * [hdl-checker](https://pypi.org/project/hdl-checker)
+  * [hdl-checker](https://pypi.org/project/hdl-checker) :speech_balloon:
   * [iverilog](https://github.com/steveicarus/iverilog)
   * [slang](https://github.com/MikePopoloski/slang)
-  * [verible](https://github.com/chipsalliance/verible/tree/master)
+  * [verible](https://github.com/chipsalliance/verible/tree/master) :speech_balloon:
   * [verilator](http://www.veripool.org/projects/verilator/wiki/Intro)
   * [vlog](https://www.mentor.com/products/fv/questa/)
-  * [xvlog](https://www.xilinx.com/products/design-tools/vivado.html) :speech_balloon:
+  * [xvlog](https://www.xilinx.com/products/design-tools/vivado.html)
   * [yosys](http://www.clifford.at/yosys/) :floppy_disk:
 * VHDL
   * [ghdl](https://github.com/ghdl/ghdl)
   * [vcom](https://www.mentor.com/products/fv/questa/)
-  * [xvhdl](https://www.xilinx.com/products/design-tools/vivado.html) :speech_balloon:
+  * [xvhdl](https://www.xilinx.com/products/design-tools/vivado.html)
 * Vim
   * [vimls](https://github.com/iamcco/vim-language-server) :speech_balloon:
   * [vint](https://github.com/Kuniwak/vint)
@@ -847,7 +847,7 @@ formatting.
   * [dprint](https://dprint.dev)
   * [prettier](https://github.com/prettier/prettier)
   * [vls](https://github.com/vuejs/vetur/tree/master/server) :speech_balloon:
-  * [volar](https://github.com/johnsoncodehk/volar)
+  * [volar](https://github.com/johnsoncodehk/volar) :speech_balloon:
 * WGSL
   * [naga](https://github.com/gfx-rs/naga)
 * XHTML
@@ -867,7 +867,7 @@ formatting.
   * [oxfmt](https://oxc.rs/docs/guide/usage/formatter)
   * [prettier](https://github.com/prettier/prettier)
   * [spectral](https://github.com/stoplightio/spectral)
-  * [swaglint](https://github.com/byCedric/swaglint) :warning: :speech_balloon:
+  * [swaglint](https://github.com/byCedric/swaglint) :warning:
   * [yaml-language-server](https://github.com/redhat-developer/yaml-language-server) :speech_balloon:
   * [yamlfix](https://lyz-code.github.io/yamlfix)
   * [yamlfmt](https://github.com/google/yamlfmt)
@@ -876,7 +876,7 @@ formatting.
 * YANG
   * [yang-lsp](https://github.com/theia-ide/yang-lsp) :speech_balloon:
 * Yara
-  * [yls](https://github.com/avast/yls)
+  * [yls](https://github.com/avast/yls) :speech_balloon:
 * Zeek
   * [zeek](http://zeek.org) :floppy_disk:
 * Zig
