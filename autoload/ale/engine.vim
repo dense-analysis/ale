@@ -750,8 +750,8 @@ function! ale#engine#Cleanup(buffer) abort
         return
     endif
 
-    let g:ale_buffer_info[a:buffer].loclist = []
-    let g:ale_buffer_info[a:buffer].active_other_sources_list = []
+    call filter(get(g:ale_buffer_info[a:buffer], 'loclist', []), '0')
+    call filter(get(g:ale_buffer_info[a:buffer], 'active_other_sources_list', []), '0')
 
     call ale#engine#RunLinters(a:buffer, [], 1)
 

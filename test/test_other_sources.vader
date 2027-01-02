@@ -32,6 +32,8 @@ After:
   Restore
 
   unlet! b:ale_linters
+  unlet! b:ale_save_event_fired
+  unlet! b:pending_loclist
   unlet! g:want_results_signaled
   unlet! g:want_results_buffer_value
   unlet! g:lint_pre_signaled
@@ -240,4 +242,24 @@ Execute(Cleanup should clear other-source results and signs even while another s
 
   AssertEqual 0, ale#statusline#Count(bufnr('')).total
   AssertEqual [], ale#sign#FindCurrentSigns(bufnr(''))[1]
+  AssertEqual [], ale#test#GetLoclistWithoutNewerKeys()
+
+Execute(Cleanup should empty the existing loclist in place for queued SetLists timers):
+  let g:ale_set_lists_synchronously = 0
+  let b:ale_linters = []
+
+  call ale#other_source#ShowResults(bufnr(''), 'other-source-linter', [
+  \ {'text': 'xyz', 'lnum': 1, 'type': 'E'},
+  \])
+
+  let b:pending_loclist = g:ale_buffer_info[bufnr('')].loclist
+  let b:ale_save_event_fired = 1
+
+  call ale#engine#Cleanup(bufnr(''))
+
+  AssertEqual [], b:pending_loclist
+  AssertEqual [], ale#test#GetLoclistWithoutNewerKeys()
+
+  sleep 20ms
+
   AssertEqual [], ale#test#GetLoclistWithoutNewerKeys()
