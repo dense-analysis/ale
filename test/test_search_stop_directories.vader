@@ -96,8 +96,10 @@ Execute(Marksman finds a Git directory at the stop):
 
   runtime ale_linters/markdown/marksman.vim
 
-  AssertEqual ale#path#Simplify(g:search_fixture . '/home'),
-  \ ale#path#Simplify(ale_linters#markdown#marksman#GetProjectRoot(bufnr('%')))
+  " Vim can omit the drive letter for a directory on the current drive.
+  AssertEqual ale#path#Simplify(g:search_fixture . '/home/'),
+  \ ale#path#Simplify(fnamemodify(
+  \   ale_linters#markdown#marksman#GetProjectRoot(bufnr('%')), ':p'))
 
 Execute(Marksman prefers .marksman.toml over a closer Git directory):
   call writefile([], g:search_fixture . '/home/.marksman.toml')
