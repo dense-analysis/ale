@@ -699,10 +699,12 @@ function! s:RunLinters(
         endif
     endfor
 
-    " Clear the results if we can. This needs to be done when linters are
-    " disabled, or ALE itself is disabled.
+    " Clear ALE linter results if no linters ran, while keeping results
+    " from other sources intact.
     if l:can_clear_results
-        call ale#engine#SetResults(a:buffer, [])
+        let l:loclist = get(get(g:ale_buffer_info, a:buffer, {}), 'loclist', [])
+        call filter(l:loclist, 'get(v:val, ''from_other_source'')')
+        call ale#engine#SetResults(a:buffer, l:loclist)
     elseif a:new_buffer
         call s:AddProblemsFromOtherBuffers(
         \   a:buffer,
@@ -747,6 +749,9 @@ function! ale#engine#Cleanup(buffer) abort
     if !has_key(g:ale_buffer_info, a:buffer)
         return
     endif
+
+    let g:ale_buffer_info[a:buffer].loclist = []
+    let g:ale_buffer_info[a:buffer].active_other_sources_list = []
 
     call ale#engine#RunLinters(a:buffer, [], 1)
 
