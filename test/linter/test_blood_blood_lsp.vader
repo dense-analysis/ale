@@ -1,0 +1,28 @@
+Before:
+  call ale#assert#SetUpLinterTest('blood', 'blood_lsp')
+
+After:
+  call ale#assert#TearDownLinterTest()
+
+Execute(The default command should be correct):
+  AssertLinter 'blood', ale#Escape('blood') . ' lsp'
+
+Execute(The executable should be configurable):
+  let b:ale_blood_blood_lsp_executable = '/opt/blood/bin/blood'
+
+  AssertLinter '/opt/blood/bin/blood', ale#Escape('/opt/blood/bin/blood') . ' lsp'
+
+Execute(The server should not start outside of a package):
+  call ale#test#SetFilename('../test-files/blood/script.blood')
+
+  AssertLSPProject ''
+
+Execute(The directory of the package should be the project root):
+  call ale#test#SetFilename('../test-files/blood/package/main.blood')
+
+  AssertLSPProject ale#path#Simplify(g:dir . '/../test-files/blood/package')
+
+Execute(The workspace should win over the package inside of it):
+  call ale#test#SetFilename('../test-files/blood/workspace/package/src/main.blood')
+
+  AssertLSPProject ale#path#Simplify(g:dir . '/../test-files/blood/workspace')

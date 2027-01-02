@@ -67,6 +67,8 @@ Notes:
   * `checkzone` (named-checkzone)
 * BitBake
   * `oelint-adv`
+* Blood
+  * `blood_lsp`
 * Bourne Shell
   * `shell` (-n flag)
   * `shellcheck`

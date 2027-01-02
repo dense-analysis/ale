@@ -3564,6 +3564,8 @@ documented in additional help files.
     checkzone.............................|ale-bindzone-checkzone|
   bitbake.................................|ale-bitbake-options|
     oelint-adv............................|ale-bitbake-oelint_adv|
+  blood...................................|ale-blood-options|
+    blood_lsp.............................|ale-blood-blood_lsp|
   c.......................................|ale-c-options|
     astyle................................|ale-c-astyle|
     cc....................................|ale-c-cc|
