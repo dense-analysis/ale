@@ -88,6 +88,38 @@ Execute(Marksman stops before an outer Git root):
 
   AssertEqual '', ale_linters#markdown#marksman#GetProjectRoot(bufnr('%'))
 
+Execute(Marksman finds a Git directory at the stop):
+  call writefile([], g:search_fixture . '/.marksman.toml')
+  call writefile([], g:search_fixture . '/home/project/.git')
+  call mkdir(g:search_fixture . '/home/.git')
+  let g:ale_search_stop_directories = [g:search_fixture . '/home']
+
+  runtime ale_linters/markdown/marksman.vim
+
+  AssertEqual ale#path#Simplify(g:search_fixture . '/home'),
+  \ ale#path#Simplify(ale_linters#markdown#marksman#GetProjectRoot(bufnr('%')))
+
+Execute(Marksman prefers .marksman.toml over a closer Git directory):
+  call writefile([], g:search_fixture . '/home/.marksman.toml')
+  call mkdir(g:search_fixture . '/home/project/.git')
+  let g:ale_search_stop_directories = [g:search_fixture . '/home']
+
+  runtime ale_linters/markdown/marksman.vim
+
+  AssertEqual ale#path#Simplify(g:search_fixture . '/home'),
+  \ ale#path#Simplify(ale_linters#markdown#marksman#GetProjectRoot(bufnr('%')))
+
+Execute(Marksman preserves unbounded Git roots relative to the working directory):
+  call mkdir(g:search_fixture . '/home/.git')
+  runtime ale_linters/markdown/marksman.vim
+
+  execute 'cd ' . fnameescape(g:search_fixture)
+  AssertEqual 'home', ale_linters#markdown#marksman#GetProjectRoot(bufnr('%'))
+
+  execute 'cd ' . fnameescape(g:search_fixture . '/home')
+  AssertEqual ale#path#Simplify(g:search_fixture . '/home'),
+  \ ale#path#Simplify(ale_linters#markdown#marksman#GetProjectRoot(bufnr('%')))
+
 Execute(Vim language server lookup falls back when it cannot search above the stop):
   call mkdir(g:search_fixture . '/node_modules/.bin', 'p')
   call writefile([], g:search_fixture . '/node_modules/.bin/vim-language-server')
