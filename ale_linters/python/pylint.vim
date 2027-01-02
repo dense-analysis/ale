@@ -43,6 +43,18 @@ function! ale_linters#python#pylint#GetCwd(buffer) abort
 endfunction
 
 function! ale_linters#python#pylint#GetCommand(buffer, version) abort
+    let l:cwd = ale_linters#python#pylint#GetCwd(a:buffer)
+
+    if l:cwd is# '%s:h'
+        let l:cwd = expand('#' . a:buffer . ':p:h')
+    elseif empty(l:cwd)
+        " Capture the launch directory here because Handle() runs
+        " asynchronously after the user may have switched windows.
+        let l:cwd = getcwd() " no-custom-checks
+    endif
+
+    call setbufvar(a:buffer, 'ale_python_pylint_cwd', l:cwd)
+
     let l:executable = ale_linters#python#pylint#GetExecutable(a:buffer)
     let l:exec_args = l:executable =~? '\(pipenv\|poetry\|uv\)$'
     \   ? ' run pylint'
@@ -56,6 +68,12 @@ function! ale_linters#python#pylint#GetCommand(buffer, version) abort
 endfunction
 
 function! ale_linters#python#pylint#Handle(buffer, lines) abort
+    let l:launch_cwd = getbufvar(a:buffer, 'ale_python_pylint_cwd', '')
+
+    if !empty(l:launch_cwd)
+        call setbufvar(a:buffer, 'ale_python_pylint_cwd', '')
+    endif
+
     let l:output = ale#python#HandleTraceback(a:lines, 10)
 
     if !empty(l:output)
@@ -65,7 +83,7 @@ function! ale_linters#python#pylint#Handle(buffer, lines) abort
     " Matches patterns like the following:
     "
     " test.py:4:4: W0101 (unreachable) Unreachable code
-    let l:pattern = '\v^([a-zA-Z]?:?[^:]+):(\d+):(\d+): ([[:alnum:]]+) \(([^(]*)\) (.*)$'
+    let l:pattern = '\v^(.{-1,}):(\d+):(\d+): ([[:alnum:]]+) \(([^(]*)\) (.*)$'
     let l:dir = v:null
 
     for l:match in ale#util#GetMatches(a:lines, l:pattern)
@@ -108,19 +126,23 @@ function! ale_linters#python#pylint#Handle(buffer, lines) abort
             " pylint's working directory. Ignore pseudo-paths like
             " 'Command line' that do not name a readable file.
             if l:dir is v:null
-                let l:dir = ale_linters#python#pylint#GetCwd(a:buffer)
+                let l:dir = l:launch_cwd
 
-                if l:dir is# '%s:h'
-                    let l:dir = expand('#' . a:buffer . ':p:h')
+                if empty(l:dir)
+                    let l:dir = ale_linters#python#pylint#GetCwd(a:buffer)
+
+                    if l:dir is# '%s:h'
+                        let l:dir = expand('#' . a:buffer . ':p:h')
+                    endif
                 endif
             endif
 
             if !empty(l:dir)
                 let l:filename = ale#path#GetAbsPath(l:dir, l:filename)
-            endif
 
-            if filereadable(l:filename)
-                let l:item.filename = ale#path#Simplify(fnamemodify(l:filename, ':p'))
+                if filereadable(l:filename)
+                    let l:item.filename = ale#path#Simplify(fnamemodify(l:filename, ':p'))
+                endif
             endif
         endif
 

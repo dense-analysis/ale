@@ -10,6 +10,15 @@ Before:
 After:
   Restore
 
+  unlet! b:root
+  unlet! b:other_root
+  unlet! b:config
+  unlet! b:other_config
+  unlet! b:other
+  unlet! b:source
+  unlet! b:messages
+  unlet! b:ale_python_pylint_cwd
+
   call ale#linter#Reset()
 
   silent file something_else.py
@@ -167,12 +176,56 @@ Execute(Problems from other files and config files should keep their filenames):
     \ 'tox.ini:1:0: E0015 (unrecognized-option) Unrecognized option found: invalid',
     \ ])[0], 'filename', '')
 
-    " Relative paths also resolve to an absolute path when change_directory is off.
+    " Relative paths resolve against pylint's launch directory even when
+    " change_directory is off and Vim changes directory before pylint exits.
     let g:ale_python_pylint_change_directory = 0
+    let b:other_root = ale#path#Simplify(g:dir . '/../test-files/python/namespace_package_setup')
+    let b:other_config = ale#path#GetAbsPath(b:other_root, 'setup.cfg')
+
     silent execute 'cd ' . fnameescape(b:root)
-    AssertEqual b:config, get(ale_linters#python#pylint#Handle(bufnr(''), [
+    call ale_linters#python#pylint#GetCommand(bufnr(''), [2, 4, 0])
+    silent execute 'cd ' . fnameescape(b:other_root)
+    let b:messages = ale_linters#python#pylint#Handle(bufnr(''), [
     \ 'tox.ini:1:0: E0015 (unrecognized-option) Unrecognized option found: invalid',
-    \ ])[0], 'filename', '')
+    \ 'setup.cfg:1:0: E0015 (unrecognized-option) Unrecognized option found: other',
+    \])
+    AssertEqual b:config, get(b:messages[0], 'filename', '')
+    AssertEqual 0, has_key(b:messages[1], 'filename')
+
+    silent execute 'cd ' . fnameescape(b:other_root)
+    call ale_linters#python#pylint#GetCommand(bufnr(''), [2, 4, 0])
+    silent execute 'cd ' . fnameescape(b:root)
+    let b:messages = ale_linters#python#pylint#Handle(bufnr(''), [
+    \ 'tox.ini:1:0: E0015 (unrecognized-option) Unrecognized option found: invalid',
+    \ 'setup.cfg:1:0: E0015 (unrecognized-option) Unrecognized option found: other',
+    \])
+    AssertEqual 0, has_key(b:messages[0], 'filename')
+    AssertEqual b:other_config, get(b:messages[1], 'filename', '')
   finally
     call ale#test#RestoreDirectory()
   endtry
+
+Execute(The pylint handler should parse absolute paths containing colons):
+  AssertEqual
+  \ [
+  \   {
+  \     'filename': '/work/project:dev/main.py',
+  \     'lnum': 2,
+  \     'col': 1,
+  \     'text': 'Undefined variable ''x''',
+  \     'code': 'undefined-variable',
+  \     'type': 'E',
+  \   },
+  \   {
+  \     'filename': '/work/a:1:2/main.py',
+  \     'lnum': 3,
+  \     'col': 5,
+  \     'text': 'See b:5:6: W0101 (foo) bar',
+  \     'code': 'undefined-variable',
+  \     'type': 'E',
+  \   },
+  \ ],
+  \ ale_linters#python#pylint#Handle(bufnr(''), [
+  \   '/work/project:dev/main.py:2:0: E0602 (undefined-variable) Undefined variable ''x''',
+  \   '/work/a:1:2/main.py:3:4: E0602 (undefined-variable) See b:5:6: W0101 (foo) bar',
+  \ ])
