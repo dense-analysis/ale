@@ -14,14 +14,12 @@ Execute(The ruff callback should return the correct default values):
 
   silent execute 'file ' . fnameescape(file_path)
 
-  let fname = ale#Escape(ale#path#Simplify(file_path))
-
   " --fix does not support stdin until 0.0.72
   GivenCommandOutput ['ruff 0.0.72']
   AssertFixer
   \ {
   \   'cwd': ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/subdir'),
-  \   'command': ale#Escape(ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/env/' . b:bin_dir . '/ruff')) . ' --stdin-filename ' . fname  . ' --fix -',
+  \   'command': ale#Escape(ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/env/' . b:bin_dir . '/ruff')) . ' --stdin-filename %s --fix -',
   \ }
 
 Execute(The ruff callback should not use stdin for older versions (< 0.0.72)):
@@ -29,14 +27,12 @@ Execute(The ruff callback should not use stdin for older versions (< 0.0.72)):
 
   silent execute 'file ' . fnameescape(file_path)
 
-  let fname = ale#Escape(ale#path#Simplify(file_path))
-
   " --fix does not support stdin until 0.0.72
   GivenCommandOutput ['ruff 0.0.71']
   AssertFixer
   \ {
   \   'cwd': ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/subdir'),
-  \   'command': ale#Escape(ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/env/' . b:bin_dir . '/ruff')) . ' --stdin-filename ' . fname . ' --fix %s',
+  \   'command': ale#Escape(ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/env/' . b:bin_dir . '/ruff')) . ' --stdin-filename %s --fix %s',
   \ }
 
 Execute(The ruff callback should not change directory if the option is set to 0):
@@ -46,14 +42,12 @@ Execute(The ruff callback should not change directory if the option is set to 0)
 
   silent execute 'file ' . fnameescape(file_path)
 
-  let fname = ale#Escape(ale#path#Simplify(file_path))
-
   " --fix does not support stdin until 0.0.72
   GivenCommandOutput ['ruff 0.0.72']
   AssertFixer
   \ {
   \   'cwd': '%s:h',
-  \   'command': ale#Escape(ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/env/' . b:bin_dir . '/ruff')) . ' --stdin-filename ' . fname . ' --fix -',
+  \   'command': ale#Escape(ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/env/' . b:bin_dir . '/ruff')) . ' --stdin-filename %s --fix -',
   \ }
 
 Execute(The ruff callback should respect custom options):
@@ -63,14 +57,12 @@ Execute(The ruff callback should respect custom options):
 
   silent execute 'file ' . fnameescape(file_path)
 
-  let fname = ale#Escape(ale#path#Simplify(file_path))
-
   GivenCommandOutput ['ruff 0.0.72']
   AssertFixer
   \ {
   \   'cwd': ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/subdir'),
   \   'command': ale#Escape(ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/env/' . b:bin_dir . '/ruff'))
-  \     . ' --ignore F401 -q --stdin-filename '. fname . ' --fix -',
+  \     . ' --ignore F401 -q --stdin-filename %s --fix -',
   \ }
 
 Execute(The ruff callback should use ruff check for 0.5.0):
@@ -78,13 +70,11 @@ Execute(The ruff callback should use ruff check for 0.5.0):
 
   silent execute 'file ' . fnameescape(file_path)
 
-  let fname = ale#Escape(ale#path#Simplify(file_path))
-
   GivenCommandOutput ['ruff 0.5.0']
   AssertFixer
   \ {
   \   'cwd': ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/subdir'),
-  \   'command': ale#Escape(ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/env/' . b:bin_dir . '/ruff')) . ' check --stdin-filename ' . fname  . ' --fix -',
+  \   'command': ale#Escape(ale#path#Simplify(resolve(g:dir) . '/../test-files/python/with_virtualenv/env/' . b:bin_dir . '/ruff')) . ' check --stdin-filename %s --fix -',
   \ }
 
 Execute(Pipenv is detected when python_ruff_auto_pipenv is set):
@@ -95,13 +85,11 @@ Execute(Pipenv is detected when python_ruff_auto_pipenv is set):
 
   call ale#test#SetFilename(file_path)
 
-  let fname = ale#Escape(ale#path#Simplify(g:dir . '/'. file_path))
-
   GivenCommandOutput ['ruff 0.0.72']
   AssertFixer
   \ {
   \   'cwd': '%s:h',
-  \   'command': ale#Escape('pipenv') . ' run ruff --stdin-filename ' . fname . ' --fix -'
+  \   'command': ale#Escape('pipenv') . ' run ruff --stdin-filename %s --fix -'
   \ }
 
 Execute(Poetry is detected when python_ruff_auto_poetry is set):
@@ -110,13 +98,11 @@ Execute(Poetry is detected when python_ruff_auto_poetry is set):
 
   call ale#test#SetFilename('../test-files/python/poetry/whatever.py')
 
-  let fname = ale#Escape(ale#path#Simplify(g:dir .'/../test-files/python/poetry/whatever.py'))
-
   GivenCommandOutput ['ruff 0.0.72']
   AssertFixer
   \ {
   \   'cwd': '%s:h',
-  \   'command': ale#Escape('poetry') . ' run ruff --stdin-filename ' . fname . ' --fix -'
+  \   'command': ale#Escape('poetry') . ' run ruff --stdin-filename %s --fix -'
   \ }
 
 Execute(Poetry is detected when python_ruff_auto_poetry is set, and cwd respects change_directory option):
@@ -125,13 +111,11 @@ Execute(Poetry is detected when python_ruff_auto_poetry is set, and cwd respects
 
   call ale#test#SetFilename('../test-files/python/poetry/whatever.py')
 
-  let fname = ale#Escape(ale#path#Simplify(g:dir .'/../test-files/python/poetry/whatever.py'))
-
   GivenCommandOutput ['ruff 0.0.72']
   AssertFixer
   \ {
   \   'cwd': ale#path#Simplify(g:dir . '/../test-files/python/poetry'),
-  \   'command': ale#Escape('poetry') . ' run ruff --stdin-filename ' . fname . ' --fix -'
+  \   'command': ale#Escape('poetry') . ' run ruff --stdin-filename %s --fix -'
   \ }
 
 Execute(uv is detected when python_ruff_auto_uv is set):
@@ -140,11 +124,9 @@ Execute(uv is detected when python_ruff_auto_uv is set):
 
   call ale#test#SetFilename('../test-files/python/uv/whatever.py')
 
-  let fname = ale#Escape(ale#path#Simplify(g:dir .'/../test-files/python/uv/whatever.py'))
-
   GivenCommandOutput ['ruff 0.0.72']
   AssertFixer
   \ {
   \   'cwd': '%s:h',
-  \   'command': ale#Escape('uv') . ' run ruff --stdin-filename ' . fname . ' --fix -'
+  \   'command': ale#Escape('uv') . ' run ruff --stdin-filename %s --fix -'
   \ }
