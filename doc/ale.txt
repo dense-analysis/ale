@@ -3579,6 +3579,8 @@ documented in additional help files.
     uncrustify............................|ale-c-uncrustify|
   c3......................................|ale-c3-options|
     c3lsp.................................|ale-c3-c3lsp|
+  cabal...................................|ale-cabal-options|
+    cabal-gild............................|ale-cabal-cabal-gild|
   cairo...................................|ale-cairo-options|
     scarb.................................|ale-cairo-scarb|
     starknet..............................|ale-cairo-starknet|

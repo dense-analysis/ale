@@ -113,6 +113,8 @@ Notes:
   * `uncrustify`
 * C3
   * `c3lsp`
+* Cabal
+  * `cabal-gild`
 * Cairo
   * `scarb`!!
   * `starknet`

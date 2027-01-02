@@ -123,6 +123,8 @@ formatting.
   * [uncrustify](https://github.com/uncrustify/uncrustify)
 * C3
   * [c3lsp](https://github.com/pherrymason/c3-lsp) :speech_balloon:
+* Cabal
+  * [cabal-gild](https://github.com/tfausak/cabal-gild)
 * Cairo
   * [scarb](https://docs.swmansion.com/scarb/) :floppy_disk:
   * [starknet](https://starknet.io/docs)

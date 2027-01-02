@@ -77,6 +77,11 @@ let s:default_registry = {
 \       'suggested_filetypes': ['javascript', 'typescript', 'json', 'jsonc', 'markdown'],
 \       'description': 'Fix JavaScript and TypeScript files with bun lint.',
 \   },
+\   'cabal-gild': {
+\       'function': 'ale#fixers#cabal_gild#Fix',
+\       'suggested_filetypes': ['cabal'],
+\       'description': 'Format Cabal package descriptions with cabal-gild.',
+\   },
 \   'css-beautify': {
 \       'function': 'ale#fixers#css_beautify#Fix',
 \       'suggested_filetypes': ['css'],
