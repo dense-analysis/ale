@@ -50,7 +50,7 @@ function! ale_linters#python#pylint#GetCommand(buffer, version) abort
 
     return ale#Escape(l:executable) . l:exec_args
     \   . ale#Pad(ale#Var(a:buffer, 'python_pylint_options'))
-    \   . ' --output-format text --msg-template="{path}:{line}:{column}: {msg_id} ({symbol}) {msg}" --reports n'
+    \   . ' --output-format text --msg-template="{abspath}:{line}:{column}: {msg_id} ({symbol}) {msg}" --reports n'
     \   .  (ale#semver#GTE(a:version, [2, 4, 0]) ? ' --from-stdin' : '')
     \   . ' %s'
 endfunction
@@ -65,11 +65,11 @@ function! ale_linters#python#pylint#Handle(buffer, lines) abort
     " Matches patterns like the following:
     "
     " test.py:4:4: W0101 (unreachable) Unreachable code
-    let l:pattern = '\v^[a-zA-Z]?:?[^:]+:(\d+):(\d+): ([[:alnum:]]+) \(([^(]*)\) (.*)$'
+    let l:pattern = '\v^([a-zA-Z]?:?[^:]+):(\d+):(\d+): ([[:alnum:]]+) \(([^(]*)\) (.*)$'
+    let l:dir = v:null
 
     for l:match in ale#util#GetMatches(a:lines, l:pattern)
-        "let l:failed = append(0, l:match)
-        let l:code = l:match[3]
+        let [l:filename, l:lnum, l:col, l:code, l:symbol, l:text] = l:match[1:6]
 
         if (l:code is# 'C0303')
         \ && !ale#Var(a:buffer, 'warn_about_trailing_whitespace')
@@ -85,19 +85,43 @@ function! ale_linters#python#pylint#Handle(buffer, lines) abort
         if ale#Var(a:buffer, 'python_pylint_use_msg_id')
             let l:code_out = l:code
         else
-            let l:code_out = l:match[4]
+            let l:code_out = l:symbol
         endif
 
         let l:item = {
-        \   'lnum': l:match[1] + 0,
-        \   'col': l:match[2] + 1,
-        \   'text': l:match[5],
+        \   'lnum': l:lnum + 0,
+        \   'col': l:col + 1,
+        \   'text': l:text,
         \   'code': l:code_out,
         \   'type': 'W',
         \}
 
         if l:code[:0] is# 'E'
             let l:item.type = 'E'
+        endif
+
+        " Report problems from other files or config files on their own file.
+        if ale#path#IsAbsolute(l:filename) || l:filename =~? '^\a:[/\\]'
+            let l:item.filename = l:filename
+        else
+            " Relative paths (such as an explicit --rcfile) resolve against
+            " pylint's working directory. Ignore pseudo-paths like
+            " 'Command line' that do not name a readable file.
+            if l:dir is v:null
+                let l:dir = ale_linters#python#pylint#GetCwd(a:buffer)
+
+                if l:dir is# '%s:h'
+                    let l:dir = expand('#' . a:buffer . ':p:h')
+                endif
+            endif
+
+            if !empty(l:dir)
+                let l:filename = ale#path#GetAbsPath(l:dir, l:filename)
+            endif
+
+            if filereadable(l:filename)
+                let l:item.filename = ale#path#Simplify(fnamemodify(l:filename, ':p'))
+            endif
         endif
 
         call add(l:output, l:item)

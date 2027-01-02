@@ -1,5 +1,7 @@
 Before:
   Save g:ale_warn_about_trailing_whitespace
+  Save g:ale_python_pylint_use_msg_id
+  Save g:ale_python_pylint_change_directory
 
   let g:ale_warn_about_trailing_whitespace = 1
 
@@ -99,6 +101,7 @@ Execute(The pylint handler should parse Windows filenames):
   AssertEqual
   \ [
   \   {
+  \     'filename': 'D:\acm\github\vim\tools\test.py',
   \     'lnum': 13,
   \     'col': 6,
   \     'text': 'Undefined variable ''x''',
@@ -119,6 +122,7 @@ Execute(Use msg_id):
   AssertEqual
   \ [
   \   {
+  \     'filename': 'D:\acm\github\vim\tools\test.py',
   \     'lnum': 13,
   \     'col': 6,
   \     'text': 'Undefined variable ''x''',
@@ -133,3 +137,42 @@ Execute(Use msg_id):
   \   '------------------------------------------------------------------',
   \   'Your code has been rated at 5.83/10 (previous run: 5.83/10, +0.00)',
   \ ])
+
+Execute(Problems from other files and config files should keep their filenames):
+  call ale#test#SetDirectory('/testplugin/test/handler')
+  let b:root = ale#path#Simplify(g:dir . '/../test-files/python/namespace_package_tox')
+  call ale#test#SetFilename('../test-files/python/namespace_package_tox/namespace/foo/bar.py')
+
+  try
+    let b:config = ale#path#GetAbsPath(b:root, 'tox.ini')
+    let b:other = ale#path#GetAbsPath(b:root, 'namespace/foo/baz.py')
+    let b:source = expand('%:p')
+    let b:messages = ale_linters#python#pylint#Handle(bufnr(''), [
+    \ b:config . ':1:0: E0015 (unrecognized-option) Unrecognized option found: invalid',
+    \ b:other . ':3:0: W0611 (unused-import) Unused import os',
+    \ b:source . ':2:6: E0602 (undefined-variable) Undefined variable ''unknown''',
+    \ 'Command line:1:0: E0015 (unrecognized-option) Unrecognized option found: bad',
+    \ ])
+
+    AssertEqual b:config, get(b:messages[0], 'filename', '')
+    AssertEqual 1, b:messages[0].lnum
+    AssertEqual b:other, get(b:messages[1], 'filename', '')
+    AssertEqual 3, b:messages[1].lnum
+    AssertEqual b:source, get(b:messages[2], 'filename', '')
+    AssertEqual 7, b:messages[2].col
+    AssertEqual 0, has_key(b:messages[3], 'filename')
+
+    " An explicit relative --rcfile resolves against pylint's cwd.
+    AssertEqual b:config, get(ale_linters#python#pylint#Handle(bufnr(''), [
+    \ 'tox.ini:1:0: E0015 (unrecognized-option) Unrecognized option found: invalid',
+    \ ])[0], 'filename', '')
+
+    " Relative paths also resolve to an absolute path when change_directory is off.
+    let g:ale_python_pylint_change_directory = 0
+    silent execute 'cd ' . fnameescape(b:root)
+    AssertEqual b:config, get(ale_linters#python#pylint#Handle(bufnr(''), [
+    \ 'tox.ini:1:0: E0015 (unrecognized-option) Unrecognized option found: invalid',
+    \ ])[0], 'filename', '')
+  finally
+    call ale#test#RestoreDirectory()
+  endtry
