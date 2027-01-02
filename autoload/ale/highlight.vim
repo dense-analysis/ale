@@ -2,25 +2,11 @@ scriptencoding utf8
 " Author: w0rp <devw0rp@gmail.com>
 " Description: This module implements error/warning highlighting.
 
-if !hlexists('ALEError')
-    highlight link ALEError SpellBad
-endif
-
-if !hlexists('ALEStyleError')
-    highlight link ALEStyleError ALEError
-endif
-
-if !hlexists('ALEWarning')
-    highlight link ALEWarning SpellCap
-endif
-
-if !hlexists('ALEStyleWarning')
-    highlight link ALEStyleWarning ALEWarning
-endif
-
-if !hlexists('ALEInfo')
-    highlight link ALEInfo ALEWarning
-endif
+highlight default link ALEError SpellBad
+highlight default link ALEStyleError ALEError
+highlight default link ALEWarning SpellCap
+highlight default link ALEStyleWarning ALEWarning
+highlight default link ALEInfo ALEWarning
 
 " The maximum number of items for the second argument of matchaddpos()
 let s:MAX_POS_VALUES = 8

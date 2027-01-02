@@ -3,25 +3,11 @@ scriptencoding utf-8
 " Author: Luan Santos <cfcluan@gmail.com>
 " Description: Shows lint message for the current line as virtualtext, if any
 
-if !hlexists('ALEVirtualTextError')
-    highlight link ALEVirtualTextError Comment
-endif
-
-if !hlexists('ALEVirtualTextStyleError')
-    highlight link ALEVirtualTextStyleError ALEVirtualTextError
-endif
-
-if !hlexists('ALEVirtualTextWarning')
-    highlight link ALEVirtualTextWarning Comment
-endif
-
-if !hlexists('ALEVirtualTextStyleWarning')
-    highlight link ALEVirtualTextStyleWarning ALEVirtualTextWarning
-endif
-
-if !hlexists('ALEVirtualTextInfo')
-    highlight link ALEVirtualTextInfo ALEVirtualTextWarning
-endif
+highlight default link ALEVirtualTextError Comment
+highlight default link ALEVirtualTextStyleError ALEVirtualTextError
+highlight default link ALEVirtualTextWarning Comment
+highlight default link ALEVirtualTextStyleWarning ALEVirtualTextWarning
+highlight default link ALEVirtualTextInfo ALEVirtualTextWarning
 
 let g:ale_virtualtext_prefix =
 \   get(g:, 'ale_virtualtext_prefix', '%comment% %type%: ')

@@ -1,0 +1,69 @@
+Before:
+  " Load the files which set up the default highlight links.
+  call ale#highlight#RemoveHighlights()
+  call ale#sign#Clear()
+  call ale#virtualtext#GetComment(bufnr(''))
+
+  function! GetHighlightLink(name) abort
+    return matchstr(execute('highlight ' . a:name), 'links to \zs\S\+')
+  endfunction
+
+After:
+  unlet! b:expected_links
+
+  delfunction GetHighlightLink
+
+  " Restore the default links, and put back what `:highlight clear` removes
+  " for the other tests.
+  highlight clear
+  hi link aleerrorline spellbad
+  call ale#sign#SetUpDefaultColumnWithoutErrorsHighlight()
+
+Execute(The default highlight links should survive loading a colorscheme):
+  let b:expected_links = {
+  \ 'ALEError': 'SpellBad',
+  \ 'ALEStyleError': 'ALEError',
+  \ 'ALEWarning': 'SpellCap',
+  \ 'ALEStyleWarning': 'ALEWarning',
+  \ 'ALEInfo': 'ALEWarning',
+  \ 'ALEErrorSign': 'Error',
+  \ 'ALEStyleErrorSign': 'ALEErrorSign',
+  \ 'ALEWarningSign': 'Todo',
+  \ 'ALEStyleWarningSign': 'ALEWarningSign',
+  \ 'ALEInfoSign': 'ALEWarningSign',
+  \ 'ALESignColumnWithErrors': 'Error',
+  \ 'ALEVirtualTextError': 'Comment',
+  \ 'ALEVirtualTextStyleError': 'ALEVirtualTextError',
+  \ 'ALEVirtualTextWarning': 'Comment',
+  \ 'ALEVirtualTextStyleWarning': 'ALEVirtualTextWarning',
+  \ 'ALEVirtualTextInfo': 'ALEVirtualTextWarning',
+  \}
+
+  " Every colorscheme runs this command, and it removes links which were not
+  " set up with `default`. `:set background` loads the colorscheme again.
+  highlight clear
+
+  AssertEqual
+  \ b:expected_links,
+  \ map(copy(b:expected_links), 'GetHighlightLink(v:key)')
+
+Execute(A default highlight link should be removable after ALE has loaded):
+  highlight link ALEErrorSign NONE
+
+  AssertEqual '', GetHighlightLink('ALEErrorSign')
+
+Execute(Default highlight links should not override existing definitions or links):
+  highlight ALEError gui=bold
+  highlight link ALEWarning Todo
+  highlight link ALEErrorSign NONE
+  highlight link ALEVirtualTextError Todo
+
+  runtime autoload/ale/highlight.vim
+  runtime autoload/ale/sign.vim
+  runtime autoload/ale/virtualtext.vim
+
+  AssertEqual '', GetHighlightLink('ALEError')
+  AssertNotEqual -1, stridx(execute('highlight ALEError'), 'gui=bold')
+  AssertEqual 'Todo', GetHighlightLink('ALEWarning')
+  AssertEqual '', GetHighlightLink('ALEErrorSign')
+  AssertEqual 'Todo', GetHighlightLink('ALEVirtualTextError')
